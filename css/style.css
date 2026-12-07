@@ -90,6 +90,11 @@ select {
   display: none;
 }
 
+:where(button, a, input, textarea, select, [tabindex="0"], .map-pin):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .paper-grain {
   position: fixed;
   inset: 0;

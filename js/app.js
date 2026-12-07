@@ -34,6 +34,7 @@
     slideshowIndex: 0,
     slideshowPlaying: true,
     slideshowTimer: null,
+    lastFocusedElement: null,
   };
 
   const dom = {
@@ -483,8 +484,8 @@
             '<article class="exhibit-card reveal-card" data-open-id="' + item.id + '" tabindex="0">' +
             '  <div class="plate-frame">' +
             '    <div class="plate-inner">' +
-            '      <button type="button" class="fav-pin-btn' + (isFav ? " is-active" : "") + '" data-fav-id="' + item.id + '" aria-label="Yêu thích" aria-pressed="' + isFav + '">&#9829;</button>' +
-            '      <img class="plate-img' + (ready ? " is-loaded" : "") + '" data-img-id="' + item.id + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.name) + '" width="1920" height="1280" decoding="async"' + loadingAttr + ">" +
+            '      <button type="button" class="fav-pin-btn' + (isFav ? " is-active" : "") + '" data-fav-id="' + item.id + '" aria-label="Yêu thích ' + escapeHtml(item.name) + '" aria-pressed="' + isFav + '">&#9829;</button>' +
+            '      <img class="plate-img' + (ready ? " is-loaded" : "") + '" data-img-id="' + item.id + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.name + " — " + item.country) + '" width="1920" height="1280" decoding="async"' + loadingAttr + ">" +
             (ready ? "" : renderReservedFrame(item, "Chờ khung hình")) +
             '      <div class="plate-hover-veil">' +
             '        <p class="veil-quote">“' + escapeHtml(item.captionVi) + '”</p>' +
@@ -771,12 +772,18 @@
   }
 
   function openDetailModal(idOrCover, skipHashUpdate) {
+    if (dom.detailModal.classList.contains("is-hidden")) {
+      state.lastFocusedElement = document.activeElement;
+    }
     state.activeModalId = idOrCover;
     if (!skipHashUpdate) {
       updateUrlHash(idOrCover);
     }
     renderDetailModalContent();
     dom.detailModal.classList.remove("is-hidden");
+    if (dom.modalCloseBtn) {
+      dom.modalCloseBtn.focus({ preventScroll: true });
+    }
   }
 
   function renderDetailModalContent() {
@@ -828,7 +835,7 @@
       '<img id="modalDynamicImg" src="' +
       escapeHtml(src) +
       '" alt="' +
-      escapeHtml(item.name) +
+      escapeHtml(item.name + " — " + item.country) +
       '" width="1920" height="1280" decoding="async" style="display:none">' +
       renderReservedFrame(item, "Chờ khung hình");
 
@@ -861,6 +868,10 @@
     dom.detailModal.classList.add("is-hidden");
     state.activeModalId = null;
     updateUrlHash(null);
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus({ preventScroll: true });
+      state.lastFocusedElement = null;
+    }
   }
 
   function handleBatchFileImport(fileList) {
@@ -950,6 +961,7 @@
   }
 
   function openSlideshow() {
+    state.lastFocusedElement = document.activeElement;
     const readyCount = DATA.destinations.filter(function (d) {
       return hasReadyPhoto(d.id);
     }).length;
@@ -960,12 +972,19 @@
     dom.slideshowOverlay.classList.remove("is-hidden");
     renderSlideshowSlide();
     startSlideshowTimer();
+    if (dom.slideCloseBtn) {
+      dom.slideCloseBtn.focus({ preventScroll: true });
+    }
   }
 
   function closeSlideshow() {
     clearInterval(state.slideshowTimer);
     state.slideshowTimer = null;
     dom.slideshowOverlay.classList.add("is-hidden");
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus({ preventScroll: true });
+      state.lastFocusedElement = null;
+    }
   }
 
   function startSlideshowTimer() {
@@ -1004,7 +1023,7 @@
       '<img id="slideDynamicImg" src="' +
       escapeHtml(src) +
       '" alt="' +
-      escapeHtml(item.name) +
+      escapeHtml(item.name + " — " + item.country) +
       '" decoding="async" style="display:none">' +
       renderReservedFrame(item, "Chờ khung hình");
 
@@ -1018,13 +1037,21 @@
   }
 
   function openSettingsModal() {
+    state.lastFocusedElement = document.activeElement;
     dom.inputCoupleTitle.value = state.settings.coupleTitle;
     dom.inputCoupleSubtitle.value = state.settings.coupleSubtitle;
     dom.settingsModal.classList.remove("is-hidden");
+    if (dom.settingsCloseBtn) {
+      dom.settingsCloseBtn.focus({ preventScroll: true });
+    }
   }
 
   function closeSettingsModal() {
     dom.settingsModal.classList.add("is-hidden");
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus({ preventScroll: true });
+      state.lastFocusedElement = null;
+    }
   }
 
   function openFromUrlHash() {
