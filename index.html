@@ -4,10 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>10 Years · 80 Places (2016–2026) — Tập Ảnh Kỷ Niệm Mười Năm</title>
-  <meta name="description" content="Tập ảnh kỷ niệm 10 năm cặp đôi (2016–2026) qua 80 địa điểm vòng quanh thế giới, kèm bản đồ hành trình và kho 80 prompt song ngữ.">
+  <meta name="description" content="Tập ảnh kỷ niệm 10 năm cặp đôi (2016–2026) qua 80 địa điểm vòng quanh thế giới, kèm bản đồ hành trình và trình chiếu điện ảnh.">
   <meta property="og:title" content="10 Years · 80 Places (2016–2026) — Tập Ảnh Kỷ Niệm Mười Năm">
   <meta property="og:description" content="Hành trình 10 năm · 80 địa điểm vòng quanh thế giới — Leica 35mm · Kodak Portra 400.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/">
+  <meta property="og:image" content="https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/photos/cover.jpg">
+  <meta property="og:image:width" content="896">
+  <meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10 Years · 80 Places (2016–2026) — Tập Ảnh Kỷ Niệm Mười Năm">
+  <meta name="twitter:description" content="Hành trình 10 năm · 80 địa điểm vòng quanh thế giới.">
+  <meta name="twitter:image" content="https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/photos/cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23191614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23C99A66'%3EX%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,14 +36,12 @@
       <nav class="topbar-tabs" role="tablist" aria-label="Chế độ trưng bày">
         <button type="button" class="nav-tab is-active" id="viewAlbum" role="tab" aria-selected="true">Tập Ảnh</button>
         <button type="button" class="nav-tab" id="viewMap" role="tab" aria-selected="false">Bản Đồ</button>
-        <button type="button" class="nav-tab" id="viewPrompts" role="tab" aria-selected="false">Kho Prompt</button>
       </nav>
 
       <div class="topbar-tools">
         <button type="button" class="tool-btn" id="btnSlideshow" title="Trình chiếu toàn màn hình">Trình chiếu</button>
         <button type="button" class="tool-btn" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối">Giao diện tối</button>
-        <button type="button" class="tool-btn" id="btnLocalImport" title="Ghép thử ảnh từ máy tính">Ghép ảnh</button>
-        <button type="button" class="tool-btn" id="btnOpenSettings" title="Tùy chỉnh tên và mô tả">Tùy chỉnh</button>
+        <button type="button" class="tool-btn" id="btnOpenSettings" title="Tùy chỉnh tên và lời đề từ">Tùy chỉnh</button>
       </div>
     </div>
   </header>
@@ -75,7 +82,7 @@
             <div class="thin-track">
               <div class="thin-fill" id="progressBar"></div>
             </div>
-            <span class="metric-sub" id="promptDoneText">0 / 80 đã đánh dấu</span>
+            <span class="metric-sub" id="favCountText">0 khung hình yêu thích</span>
           </div>
         </div>
 
@@ -128,24 +135,11 @@
         </div>
 
         <div class="filter-right">
+          <button type="button" class="chip-btn chip-toggle" id="favoritesToggle" aria-pressed="false">Yêu thích (0)</button>
           <button type="button" class="chip-btn chip-toggle" id="onlyPhotosToggle" aria-pressed="false">Chỉ ảnh đã có</button>
 
           <div class="search-wrap">
             <input type="search" id="searchInput" class="search-field" placeholder="Tìm địa danh, quốc gia...">
-          </div>
-
-          <div class="prompt-tools-inline is-hidden" id="promptToolsInline">
-            <div class="lang-toggle" title="Ngôn ngữ prompt">
-              <button type="button" class="mini-pill is-active" id="langViBtn">VI</button>
-              <button type="button" class="mini-pill" id="langEnBtn">EN</button>
-            </div>
-            <label class="sr-only" for="ratioSelect">Tỷ lệ khung hình prompt</label>
-            <select id="ratioSelect" class="ratio-select" title="Tỷ lệ khung hình">
-              <option value="4:5">4:5</option>
-              <option value="3:4">3:4</option>
-              <option value="16:9">16:9</option>
-            </select>
-            <button type="button" class="chip-btn" id="btnExportPrompts">Tải .txt</button>
           </div>
         </div>
       </div>
@@ -161,7 +155,6 @@
 
       <section id="albumContainer" class="view-section"></section>
       <section id="mapContainer" class="view-section is-hidden"></section>
-      <section id="promptStudioContainer" class="view-section is-hidden"></section>
     </div>
   </main>
 
@@ -169,12 +162,11 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">X · 10 YEARS · 80 PLACES (2016–2026)</div>
-        <p class="footer-copy">Ấn bản web kỷ niệm hành trình mười năm. Toàn bộ dữ liệu 80 địa điểm được lưu trữ tĩnh trên GitHub Pages.</p>
+        <p class="footer-copy">Ấn bản web kỷ niệm hành trình mười năm qua tám mươi miền đất.</p>
       </div>
       <div class="footer-actions">
-        <button type="button" class="footer-link-btn" id="footerToPrompts">Mở Kho 80 Prompt</button>
-        <a href="prompts/80-prompts-vi-en.md" target="_blank" rel="noopener">Tài liệu Markdown</a>
-        <a href="data/destinations.json" target="_blank" rel="noopener">Dữ liệu JSON</a>
+        <button type="button" class="footer-link-btn" id="footerSlideshowBtn">Trình Chiếu Điện Ảnh</button>
+        <button type="button" class="footer-link-btn" id="footerTopBtn">Về Đầu Trang &uarr;</button>
       </div>
     </div>
   </footer>
@@ -189,7 +181,6 @@
           <div class="exhibit-frame" id="modalPhotoFrame"></div>
           <div class="exhibit-nav">
             <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalPrevBtn">&larr; Khung trước</button>
-            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalTryPhotoBtn">Thử ảnh từ máy</button>
             <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalNextBtn">Khung sau &rarr;</button>
           </div>
         </div>
@@ -209,26 +200,11 @@
             <div class="spec-row"><dt>Ánh sáng</dt><dd id="modalLighting"></dd></div>
           </dl>
 
-          <details class="exhibit-prompt-drawer" id="modalPromptDrawer">
-            <summary class="drawer-summary">
-              <span>Công cụ Prompt &amp; File lưu trữ</span>
-              <code id="modalFilePath"></code>
-            </summary>
-            <div class="drawer-body">
-              <div class="drawer-controls">
-                <div class="lang-toggle">
-                  <button type="button" class="mini-pill is-active" id="modalTabVi">Tiếng Việt</button>
-                  <button type="button" class="mini-pill" id="modalTabEn">English</button>
-                </div>
-                <button type="button" class="btn-editorial btn-editorial-solid btn-compact" id="modalCopyPromptBtn">Copy Prompt</button>
-              </div>
-              <pre class="drawer-prompt-text" id="modalPromptText"></pre>
-              <label class="drawer-check">
-                <input type="checkbox" id="modalDoneCheck">
-                <span>Đánh dấu đã hoàn thiện ảnh cho địa điểm này</span>
-              </label>
-            </div>
-          </details>
+          <div class="exhibit-actions">
+            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalFavBtn">Yêu thích</button>
+            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalShareBtn">Copy link ảnh</button>
+            <a class="btn-editorial btn-editorial-solid btn-compact is-hidden" id="modalDownloadBtn" download>Tải ảnh</a>
+          </div>
         </div>
       </div>
     </div>
@@ -239,8 +215,8 @@
     <div class="settings-modal-card">
       <button type="button" class="exhibit-close" id="settingsCloseBtn" aria-label="Đóng cài đặt">&times;</button>
       <div class="hero-kicker">CÁ NHÂN HÓA TẬP ẢNH</div>
-      <h2 id="settingsHeading" class="settings-heading">Tùy Chỉnh Tiêu Đề &amp; Mô Tả Cặp Đôi</h2>
-      <p class="settings-desc">Thiết lập được lưu cục bộ trên trình duyệt của bạn và tự động áp dụng khi xuất hoặc sao chép prompt.</p>
+      <h2 id="settingsHeading" class="settings-heading">Tùy Chỉnh Tiêu Đề &amp; Lời Đề Từ</h2>
+      <p class="settings-desc">Thiết lập được lưu cục bộ trên trình duyệt của bạn.</p>
 
       <form id="settingsForm" class="settings-form">
         <div class="field-group">
@@ -249,16 +225,13 @@
         </div>
         <div class="field-group">
           <label for="inputCoupleSubtitle">Lời đề từ mở đầu</label>
-          <textarea id="inputCoupleSubtitle" rows="2"></textarea>
+          <textarea id="inputCoupleSubtitle" rows="3"></textarea>
         </div>
-        <div class="field-group">
-          <label for="inputAppearanceVi">Mô tả ngoại hình cố định (Tiếng Việt)</label>
-          <textarea id="inputAppearanceVi" rows="2" placeholder="Ví dụ: nam tóc ngắn gọn gàng, nữ tóc dài gợn sóng"></textarea>
+
+        <div class="settings-extra">
+          <button type="button" class="footer-link-btn" id="btnLocalImport">Ghép thử ảnh từ máy tính</button>
         </div>
-        <div class="field-group">
-          <label for="inputAppearanceEn">Fixed Appearance Note (English)</label>
-          <textarea id="inputAppearanceEn" rows="2" placeholder="e.g., short dark buzz cut hair, long wavy dark hair"></textarea>
-        </div>
+
         <div class="settings-actions">
           <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="btnResetSettings">Khôi phục mặc định</button>
           <button type="submit" class="btn-editorial btn-editorial-solid btn-compact">Lưu Thiết Lập</button>
@@ -293,6 +266,8 @@
       </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top is-hidden" id="backToTopBtn" aria-label="Về đầu trang" title="Về đầu trang">&uarr;</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

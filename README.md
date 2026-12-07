@@ -6,12 +6,12 @@ Bộ web album tĩnh chuẩn **GitHub Pages** cho chủ đề **cặp đôi kỷ
 
 ## Cấu trúc dự án
 
-- `index.html`, `css/style.css`, `js/app.js`: Giao diện Web Album (Photobook 10 chương, Prompt Studio 80 thẻ, Bản đồ thế giới SVG, Lightbox chi tiết, Slideshow, Ghép thử ảnh từ máy).
-- `js/album-data.js`: Dữ liệu 80 địa điểm và 80 prompt song ngữ nhúng sẵn (chạy trực tiếp cả khi mở `index.html` lẫn trên GitHub Pages).
+- `index.html`, `css/style.css`, `js/app.js`: Giao diện Web Album phong cách tạp chí ảnh (Tập ảnh 10 chương, Bản đồ thế giới SVG, Lightbox chi tiết, Trình chiếu điện ảnh, Yêu thích, Chia sẻ link ảnh).
+- `js/album-data.js`: Dữ liệu 80 địa điểm nhúng sẵn (chạy trực tiếp cả khi mở `index.html` lẫn trên GitHub Pages).
 - `data/destinations.json`: Bản JSON chuẩn hóa dữ liệu 80 địa điểm.
 - `prompts/80-prompts-vi-en.md`: Tài liệu tổng hợp đầy đủ bảng mục lục + 80 prompt Tiếng Việt & Tiếng Anh.
-- `photos/`: Thư mục chứa ảnh thật của bạn (đã tạo sẵn `HUONG-DAN-DAT-TEN-ANH.txt`).
-- `scripts/`: Bộ script Python (`build_data.py`) nếu bạn muốn chỉnh sửa dữ liệu và biên dịch lại.
+- `photos/`: Thư mục chứa ảnh thật của bạn (`cover.jpg` và `01-hoi-an.jpg` .. `80-jokulsarlon.jpg`).
+- `scripts/`: Bộ script Python (`build_data.py`). **Lưu ý bảo trì:** `js/album-data.js` và `data/destinations.json` dùng chung một bộ dữ liệu — mọi lần chỉnh sửa địa điểm về sau cần sửa trong `scripts/destinations_part1.py` / `destinations_part2.py` rồi chạy `python scripts/build_data.py` để biên dịch đồng bộ cả hai file (không sửa tay một file lẻ).
 - `.github/workflows/deploy-pages.yml`: Workflow tự động xuất bản lên GitHub Pages khi push vào nhánh `main`.
 
 ---

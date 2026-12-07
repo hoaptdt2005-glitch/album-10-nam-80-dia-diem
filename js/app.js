@@ -6,35 +6,30 @@
     return;
   }
 
-  const STORAGE_SETTINGS_KEY = "album_10_80_settings_v2";
-  const STORAGE_DONE_KEY = "album_10_80_done_v1";
+  const STORAGE_SETTINGS_KEY = "album_10_80_settings_v3";
+  const STORAGE_FAV_KEY = "album_10_80_favs_v1";
   const ROMAN_CHAPTERS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
   const DEFAULT_SETTINGS = {
     coupleTitle: DATA.meta.defaultCoupleTitle,
     coupleSubtitle: DATA.meta.defaultSubtitle,
-    appearanceVi: "",
-    appearanceEn: "",
-    lang: "vi",
-    ratio: "4:5",
     theme: "light",
   };
 
   const state = {
-    view: "album", // "album" | "map" | "prompts"
+    view: "album", // "album" | "map"
     yearFilter: "all",
     continentFilter: "all",
     onlyWithPhotos: false,
+    onlyFavorites: false,
     search: "",
     settings: loadSettings(),
-    donePrompts: loadDoneSet(),
+    favorites: loadFavoriteSet(),
     loadedPhotos: new Set(),
-    failedPhotos: new Set(),
     localPreviews: new Map(), // id -> ObjectURL
     coverPreviewUrl: null,
     activeModalId: null, // number (1..80) | "cover" | null
-    modalLang: "vi",
-    slideshowOnlyPhotos: false,
+    slideshowMode: "photos", // "photos" | "favorites" | "all"
     slideshowList: [],
     slideshowIndex: 0,
     slideshowPlaying: true,
@@ -46,15 +41,14 @@
     coupleTitle: document.getElementById("coupleTitle"),
     coupleSubtitle: document.getElementById("coupleSubtitle"),
     progressText: document.getElementById("progressText"),
-    promptDoneText: document.getElementById("promptDoneText"),
+    favCountText: document.getElementById("favCountText"),
     progressBar: document.getElementById("progressBar"),
     btnGoAlbum: document.getElementById("btnGoAlbum"),
     btnHeroSlideshow: document.getElementById("btnHeroSlideshow"),
     btnSlideshow: document.getElementById("btnSlideshow"),
     btnThemeToggle: document.getElementById("btnThemeToggle"),
-    btnLocalImport: document.getElementById("btnLocalImport"),
     btnOpenSettings: document.getElementById("btnOpenSettings"),
-    btnExportPrompts: document.getElementById("btnExportPrompts"),
+    btnLocalImport: document.getElementById("btnLocalImport"),
     batchFileInput: document.getElementById("batchFileInput"),
     singleFileInput: document.getElementById("singleFileInput"),
     coverCard: document.getElementById("coverCard"),
@@ -62,25 +56,21 @@
     coverPlaceholder: document.getElementById("coverPlaceholder"),
     viewAlbum: document.getElementById("viewAlbum"),
     viewMap: document.getElementById("viewMap"),
-    viewPrompts: document.getElementById("viewPrompts"),
     chapterStrip: document.getElementById("chapterStrip"),
     continentStrip: document.getElementById("continentStrip"),
+    favoritesToggle: document.getElementById("favoritesToggle"),
     onlyPhotosToggle: document.getElementById("onlyPhotosToggle"),
     searchInput: document.getElementById("searchInput"),
-    promptToolsInline: document.getElementById("promptToolsInline"),
-    langViBtn: document.getElementById("langViBtn"),
-    langEnBtn: document.getElementById("langEnBtn"),
-    ratioSelect: document.getElementById("ratioSelect"),
     resultSummary: document.getElementById("resultSummary"),
     stageNote: document.getElementById("stageNote"),
     albumContainer: document.getElementById("albumContainer"),
     mapContainer: document.getElementById("mapContainer"),
-    promptStudioContainer: document.getElementById("promptStudioContainer"),
-    footerToPrompts: document.getElementById("footerToPrompts"),
+    footerSlideshowBtn: document.getElementById("footerSlideshowBtn"),
+    footerTopBtn: document.getElementById("footerTopBtn"),
+    backToTopBtn: document.getElementById("backToTopBtn"),
     detailModal: document.getElementById("detailModal"),
     modalCloseBtn: document.getElementById("modalCloseBtn"),
     modalPhotoFrame: document.getElementById("modalPhotoFrame"),
-    modalTryPhotoBtn: document.getElementById("modalTryPhotoBtn"),
     modalPrevBtn: document.getElementById("modalPrevBtn"),
     modalNextBtn: document.getElementById("modalNextBtn"),
     modalBadge: document.getElementById("modalBadge"),
@@ -91,20 +81,14 @@
     modalLandmark: document.getElementById("modalLandmark"),
     modalOutfit: document.getElementById("modalOutfit"),
     modalLighting: document.getElementById("modalLighting"),
-    modalFilePath: document.getElementById("modalFilePath"),
-    modalPromptDrawer: document.getElementById("modalPromptDrawer"),
-    modalTabVi: document.getElementById("modalTabVi"),
-    modalTabEn: document.getElementById("modalTabEn"),
-    modalCopyPromptBtn: document.getElementById("modalCopyPromptBtn"),
-    modalPromptText: document.getElementById("modalPromptText"),
-    modalDoneCheck: document.getElementById("modalDoneCheck"),
+    modalFavBtn: document.getElementById("modalFavBtn"),
+    modalShareBtn: document.getElementById("modalShareBtn"),
+    modalDownloadBtn: document.getElementById("modalDownloadBtn"),
     settingsModal: document.getElementById("settingsModal"),
     settingsCloseBtn: document.getElementById("settingsCloseBtn"),
     settingsForm: document.getElementById("settingsForm"),
     inputCoupleTitle: document.getElementById("inputCoupleTitle"),
     inputCoupleSubtitle: document.getElementById("inputCoupleSubtitle"),
-    inputAppearanceVi: document.getElementById("inputAppearanceVi"),
-    inputAppearanceEn: document.getElementById("inputAppearanceEn"),
     btnResetSettings: document.getElementById("btnResetSettings"),
     slideshowOverlay: document.getElementById("slideshowOverlay"),
     slideshowBackdrop: document.getElementById("slideshowBackdrop"),
@@ -126,9 +110,15 @@
     try {
       const raw =
         localStorage.getItem(STORAGE_SETTINGS_KEY) ||
+        localStorage.getItem("album_10_80_settings_v2") ||
         localStorage.getItem("album_10_80_settings_v1");
       if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
-      return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      return {
+        coupleTitle: parsed.coupleTitle || DEFAULT_SETTINGS.coupleTitle,
+        coupleSubtitle: parsed.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle,
+        theme: parsed.theme === "dark" ? "dark" : "light",
+      };
     } catch (_) {
       return Object.assign({}, DEFAULT_SETTINGS);
     }
@@ -142,9 +132,9 @@
     }
   }
 
-  function loadDoneSet() {
+  function loadFavoriteSet() {
     try {
-      const raw = localStorage.getItem(STORAGE_DONE_KEY);
+      const raw = localStorage.getItem(STORAGE_FAV_KEY);
       if (!raw) return new Set();
       return new Set(JSON.parse(raw));
     } catch (_) {
@@ -152,9 +142,9 @@
     }
   }
 
-  function saveDoneSet() {
+  function saveFavoriteSet() {
     try {
-      localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(Array.from(state.donePrompts)));
+      localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(Array.from(state.favorites)));
     } catch (_) {
       /* Bỏ qua nếu trình duyệt chặn storage */
     }
@@ -177,53 +167,6 @@
     toastTimer = setTimeout(function () {
       dom.toast.classList.remove("is-visible");
     }, 2400);
-  }
-
-  function hasReadyPhoto(id) {
-    return state.loadedPhotos.has(id) || state.localPreviews.has(id);
-  }
-
-  function getPhotoSource(item) {
-    if (state.localPreviews.has(item.id)) {
-      return state.localPreviews.get(item.id);
-    }
-    return item.photoPath;
-  }
-
-  function formatPrompt(itemOrCover, lang) {
-    const ratio = state.settings.ratio || "4:5";
-    const isVi = lang === "vi";
-    let text = isVi ? itemOrCover.promptVi : itemOrCover.promptEn;
-
-    if (isVi) {
-      const appVi = state.settings.appearanceVi.trim();
-      if (appVi) {
-        text = text.replace(
-          "giữ nguyên gương mặt và đặc điểm nhận diện từ ảnh tham chiếu",
-          "giữ nguyên gương mặt và đặc điểm nhận diện từ ảnh tham chiếu (" + appVi + ")"
-        );
-        text = text.replace(
-          "giữ nguyên gương mặt từ ảnh tham chiếu",
-          "giữ nguyên gương mặt từ ảnh tham chiếu (" + appVi + ")"
-        );
-      }
-      text = text.replace(/Tỷ lệ khung hình 4:5\.|Tỷ lệ 4:5\./g, "Tỷ lệ khung hình " + ratio + ".");
-    } else {
-      const appEn = state.settings.appearanceEn.trim();
-      if (appEn) {
-        text = text.replace(
-          "preserving exact facial identities and likeness from the reference photos",
-          "preserving exact facial identities and likeness from the reference photos (" + appEn + ")"
-        );
-        text = text.replace(
-          "preserving exact facial identities from reference photo",
-          "preserving exact facial identities from reference photo (" + appEn + ")"
-        );
-      }
-      text = text.replace(/--ar 4:5/g, "--ar " + ratio);
-    }
-
-    return text;
   }
 
   function copyText(text, label) {
@@ -252,9 +195,20 @@
       document.execCommand("copy");
       showToast(label || "Đã sao chép.");
     } catch (_) {
-      showToast("Không thể sao chép tự động, vui lòng bôi đen và Ctrl+C.");
+      showToast("Không thể sao chép tự động.");
     }
     document.body.removeChild(ta);
+  }
+
+  function hasReadyPhoto(id) {
+    return state.loadedPhotos.has(id) || state.localPreviews.has(id);
+  }
+
+  function getPhotoSource(item) {
+    if (state.localPreviews.has(item.id)) {
+      return state.localPreviews.get(item.id);
+    }
+    return item.photoPath;
   }
 
   function getFilteredDestinations() {
@@ -269,6 +223,9 @@
       if (state.onlyWithPhotos && !hasReadyPhoto(item.id)) {
         return false;
       }
+      if (state.onlyFavorites && !state.favorites.has(item.id)) {
+        return false;
+      }
       if (!keyword) return true;
       const haystack = [
         "#" + String(item.id).padStart(2, "0"),
@@ -277,7 +234,6 @@
         item.nameEn,
         item.country,
         item.countryEn,
-        item.outfitVi,
         item.landmarkVi,
         item.captionVi,
         item.yearLabel,
@@ -317,19 +273,92 @@
       uniqueIds.add(id);
     });
     const totalLoaded = Math.min(uniqueIds.size, DATA.destinations.length);
-    const totalDone = state.donePrompts.size;
+    const favCount = state.favorites.size;
 
     dom.progressText.textContent = totalLoaded + " / 80 khung hình";
-    dom.promptDoneText.textContent = totalDone + " / 80 đã đánh dấu";
     dom.progressBar.style.width = ((totalLoaded / DATA.destinations.length) * 100).toFixed(1) + "%";
+    dom.favCountText.textContent = favCount + " khung hình yêu thích";
+    dom.favoritesToggle.textContent = "Yêu thích (" + favCount + ")";
+  }
+
+  function markCardPhotoReady(id) {
+    const imgEl = dom.albumContainer.querySelector('img[data-img-id="' + id + '"]');
+    if (!imgEl) return;
+    imgEl.classList.add("is-loaded");
+    const reserved = imgEl.parentElement.querySelector(".reserved-plate");
+    if (reserved) reserved.classList.add("is-hidden");
+    const card = imgEl.closest(".exhibit-card");
+    if (card) {
+      const metaLine = card.querySelector(".plate-index-line");
+      if (metaLine && !metaLine.querySelector(".plate-status-dot")) {
+        const dot = document.createElement("span");
+        dot.className = "plate-status-dot";
+        dot.textContent = "● Đã lên khung";
+        metaLine.appendChild(dot);
+      }
+    }
+  }
+
+  // Thăm dò sự tồn tại của đủ 80 ảnh bằng HEAD theo lô (tránh tải nặng trang khi mới mở)
+  function probeAllPhotos() {
+    const queue = DATA.destinations.slice();
+    const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const concurrency = isHttp ? 8 : 4;
+
+    function checkOne(item) {
+      if (state.localPreviews.has(item.id) || state.loadedPhotos.has(item.id)) {
+        return Promise.resolve();
+      }
+
+      if (isHttp && typeof window.fetch === "function") {
+        return fetch(item.photoPath, { method: "HEAD" })
+          .then(function (res) {
+            if (res.ok) {
+              state.loadedPhotos.add(item.id);
+              updateProgressUI();
+              markCardPhotoReady(item.id);
+            }
+          })
+          .catch(function () {
+            /* Bỏ qua lỗi mạng đơn lẻ, fallback bằng img.onload khi cuộn tới */
+          });
+      }
+
+      return new Promise(function (resolve) {
+        const probe = new Image();
+        probe.onload = function () {
+          state.loadedPhotos.add(item.id);
+          updateProgressUI();
+          markCardPhotoReady(item.id);
+          resolve();
+        };
+        probe.onerror = function () {
+          resolve();
+        };
+        probe.src = item.photoPath;
+      });
+    }
+
+    function worker() {
+      const next = queue.shift();
+      if (!next) return Promise.resolve();
+      return checkOne(next).then(worker);
+    }
+
+    const workers = [];
+    for (let i = 0; i < concurrency; i += 1) {
+      workers.push(worker());
+    }
+    Promise.all(workers).then(function () {
+      if (state.view === "map") {
+        renderMapView(getFilteredDestinations());
+      }
+    });
   }
 
   function applySettingsToUI() {
     dom.coupleTitle.textContent = state.settings.coupleTitle || DEFAULT_SETTINGS.coupleTitle;
     dom.coupleSubtitle.textContent = state.settings.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle;
-    dom.langViBtn.classList.toggle("is-active", state.settings.lang === "vi");
-    dom.langEnBtn.classList.toggle("is-active", state.settings.lang === "en");
-    dom.ratioSelect.value = state.settings.ratio || "4:5";
 
     const theme = state.settings.theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", theme);
@@ -349,25 +378,6 @@
       dom.coverPlaceholder.classList.remove("is-hidden");
     };
     dom.coverImg.src = src;
-  }
-
-  function probeInitialPhotos() {
-    DATA.destinations.forEach(function (item) {
-      if (state.localPreviews.has(item.id) || state.loadedPhotos.has(item.id)) return;
-      const probe = new Image();
-      probe.onload = function () {
-        state.loadedPhotos.add(item.id);
-        state.failedPhotos.delete(item.id);
-        updateProgressUI();
-        if (state.view === "map") {
-          renderMapView(getFilteredDestinations());
-        }
-      };
-      probe.onerror = function () {
-        state.failedPhotos.add(item.id);
-      };
-      probe.src = item.photoPath;
-    });
   }
 
   let revealObserver = null;
@@ -398,10 +408,42 @@
     });
   }
 
+  function toggleFavorite(id) {
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      showToast("Đã bỏ khỏi danh sách yêu thích.");
+    } else {
+      state.favorites.add(id);
+      showToast("Đã lưu vào danh sách yêu thích.");
+    }
+    saveFavoriteSet();
+    updateProgressUI();
+
+    if (state.onlyFavorites) {
+      renderActiveView();
+    } else {
+      dom.albumContainer.querySelectorAll('[data-fav-id="' + id + '"]').forEach(function (btn) {
+        const isFav = state.favorites.has(id);
+        btn.classList.toggle("is-active", isFav);
+        btn.setAttribute("aria-pressed", String(isFav));
+      });
+    }
+
+    if (state.activeModalId === id) {
+      updateModalFavButton(id);
+    }
+  }
+
+  function updateModalFavButton(id) {
+    const isFav = typeof id === "number" && state.favorites.has(id);
+    dom.modalFavBtn.classList.toggle("is-active", isFav);
+    dom.modalFavBtn.textContent = isFav ? "♥ Đã yêu thích" : "♡ Yêu thích";
+  }
+
   function renderAlbumView(items) {
     if (!items.length) {
       dom.albumContainer.innerHTML =
-        '<div class="empty-state">Chưa có khung hình nào khớp bộ lọc hiện tại. Hãy tắt "Chỉ ảnh đã có" hoặc đổi từ khóa tìm kiếm.</div>';
+        '<div class="empty-state">Chưa có khung hình nào khớp bộ lọc hiện tại.</div>';
       return;
     }
 
@@ -428,12 +470,14 @@
           const num = String(item.id).padStart(2, "0");
           const src = getPhotoSource(item);
           const ready = hasReadyPhoto(item.id);
+          const isFav = state.favorites.has(item.id);
           const loadingAttr = item.yearIndex === 1 ? "" : ' loading="lazy"';
 
           return (
             '<article class="exhibit-card reveal-card" data-open-id="' + item.id + '" tabindex="0">' +
             '  <div class="plate-frame">' +
             '    <div class="plate-inner">' +
+            '      <button type="button" class="fav-pin-btn' + (isFav ? " is-active" : "") + '" data-fav-id="' + item.id + '" aria-label="Yêu thích" aria-pressed="' + isFav + '">&#9829;</button>' +
             '      <img class="plate-img' + (ready ? " is-loaded" : "") + '" data-img-id="' + item.id + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.name) + '"' + loadingAttr + ">" +
             (ready ? "" : renderReservedFrame(item, "Chờ khung hình")) +
             '      <div class="plate-hover-veil">' +
@@ -476,26 +520,17 @@
 
     dom.albumContainer.querySelectorAll("img[data-img-id]").forEach(function (imgEl) {
       const id = Number(imgEl.getAttribute("data-img-id"));
-      const reserved = imgEl.parentElement.querySelector(".reserved-plate");
-      const metaLine = imgEl.closest(".exhibit-card").querySelector(".plate-index-line");
-
       imgEl.addEventListener("load", function () {
-        imgEl.classList.add("is-loaded");
-        if (reserved) reserved.classList.add("is-hidden");
         if (!state.localPreviews.has(id)) {
           state.loadedPhotos.add(id);
         }
-        if (metaLine && !metaLine.querySelector(".plate-status-dot")) {
-          const dot = document.createElement("span");
-          dot.className = "plate-status-dot";
-          dot.textContent = "● Đã lên khung";
-          metaLine.appendChild(dot);
-        }
+        markCardPhotoReady(id);
         updateProgressUI();
       });
 
       imgEl.addEventListener("error", function () {
         imgEl.classList.remove("is-loaded");
+        const reserved = imgEl.parentElement.querySelector(".reserved-plate");
         if (reserved) reserved.classList.remove("is-hidden");
       });
     });
@@ -524,31 +559,20 @@
       gridLines.push('<line x1="0" y1="' + gy + '" x2="1000" y2="' + gy + '" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>');
     }
 
-    // Bản đồ thế giới cách điệu chi tiết theo hệ Equirectangular (1000x500)
     const continentsSvg =
       '<g fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="1.1">' +
-      // Bắc Mỹ & Trung Mỹ
       '  <path d="M55,82 L120,62 L185,55 L270,58 L308,84 L292,118 L314,142 L288,162 L262,168 L236,198 L215,212 L228,232 L245,246 L232,252 L205,230 L176,204 L152,175 L125,148 L96,122 L66,112 Z"/>' +
-      // Greenland
       '  <path d="M335,28 L398,24 L424,52 L396,86 L354,84 L334,58 Z"/>' +
-      // Nam Mỹ
       '  <path d="M250,256 L292,248 L334,274 L374,302 L366,346 L338,388 L308,432 L288,460 L274,452 L266,404 L252,346 L242,292 Z"/>' +
-      // Châu Âu lục địa + Scandinavia
       '  <path d="M466,144 L478,124 L496,116 L516,84 L548,54 L582,58 L586,92 L566,112 L588,128 L576,154 L554,162 L526,158 L496,162 L468,156 Z"/>' +
-      // Anh & Ireland + Iceland
       '  <path d="M462,92 L474,90 L476,112 L460,114 Z"/>' +
       '  <path d="M430,66 L452,64 L454,76 L432,78 Z"/>' +
-      // Châu Phi + Madagascar
       '  <path d="M458,176 L516,166 L568,176 L592,206 L622,226 L604,268 L584,316 L562,356 L542,374 L520,352 L506,294 L492,258 L452,242 L442,210 Z"/>' +
       '  <path d="M614,314 L628,310 L626,348 L612,346 Z"/>' +
-      // Châu Á & Trung Đông & Đông Nam Á
       '  <path d="M582,82 L665,64 L775,66 L882,82 L926,102 L898,126 L868,136 L856,162 L840,188 L814,206 L792,222 L772,216 L750,248 L724,232 L702,262 L688,236 L656,216 L628,228 L596,204 L584,168 L578,122 Z"/>' +
-      // Nhật Bản
       '  <path d="M876,136 L892,130 L896,156 L878,166 Z"/>' +
-      // Quần đảo Đông Nam Á (Indonesia / Philippines)
       '  <path d="M768,262 L818,266 L822,282 L768,278 Z"/>' +
       '  <path d="M832,216 L844,218 L846,244 L832,242 Z"/>' +
-      // Úc & New Zealand
       '  <path d="M794,322 L856,312 L904,328 L918,372 L884,406 L826,400 L792,368 Z"/>' +
       '  <path d="M936,396 L954,392 L950,424 L930,428 Z"/>' +
       "</g>";
@@ -561,7 +585,7 @@
     for (let i = 0; i < sortedAll.length - 1; i += 1) {
       const p1 = projectLngLat(sortedAll[i].lng, sortedAll[i].lat);
       const p2 = projectLngLat(sortedAll[i + 1].lng, sortedAll[i + 1].lat);
-      if (Math.abs(p2.x - p1.x) > 500) continue; // Tránh gạch ngang qua mép bản đồ Thái Bình Dương
+      if (Math.abs(p2.x - p1.x) > 500) continue;
       const mx = (p1.x + p2.x) / 2;
       const my = (p1.y + p2.y) / 2 - Math.min(28, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.14);
       routePaths.push("M" + p1.x + "," + p1.y + " Q" + mx.toFixed(2) + "," + my.toFixed(2) + " " + p2.x + "," + p2.y);
@@ -671,83 +695,6 @@
     });
   }
 
-  function renderPromptStudio(items) {
-    const lang = state.settings.lang;
-    const appText =
-      lang === "vi" ? state.settings.appearanceVi.trim() : state.settings.appearanceEn.trim();
-
-    const banner =
-      '<div class="studio-head-card">' +
-      "  <div>" +
-      '    <div class="chapter-kicker">PHÒNG PROMPT SONG NGỮ</div>' +
-      "    <h2>Kho 80 Prompt Ảnh Đồng Bộ (" + items.length + " mục)</h2>" +
-      "    <p>" +
-      (appText
-        ? "Đang tự động chèn mô tả ngoại hình cố định: <code>" + escapeHtml(appText) + "</code>"
-        : "Mở \"Tùy chỉnh\" ở góc trên để thêm mô tả ngoại hình cố định nếu cần chèn vào cả 80 prompt.") +
-      "    </p>" +
-      "  </div>" +
-      '  <div class="studio-actions">' +
-      '    <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="studioExportMdBtn">Tải Markdown (.md)</button>' +
-      '    <button type="button" class="btn-editorial btn-editorial-solid btn-compact" id="studioExportTxtBtn">Tải Văn Bản (.txt)</button>' +
-      "  </div>" +
-      "</div>";
-
-    if (!items.length) {
-      dom.promptStudioContainer.innerHTML =
-        banner + '<div class="empty-state">Không có prompt nào khớp bộ lọc hiện tại.</div>';
-      bindStudioExportButtons();
-      return;
-    }
-
-    const cards = items
-      .map(function (item) {
-        const num = String(item.id).padStart(2, "0");
-        const isDone = state.donePrompts.has(item.id);
-        const promptText = formatPrompt(item, lang);
-        return (
-          '<article class="prompt-card' + (isDone ? " is-done" : "") + '">' +
-          '  <div class="prompt-card-top">' +
-          "    <div>" +
-          '      <div class="chapter-kicker">NO. ' + num + " · " + escapeHtml(item.yearLabel) + "</div>" +
-          '      <h3 class="prompt-card-title">' + escapeHtml(item.name) + ", " + escapeHtml(item.country) + "</h3>" +
-          '      <div class="prompt-card-file">File ảnh: <code>' + escapeHtml(item.photoPath) + "</code></div>" +
-          "    </div>" +
-          '    <label class="drawer-check">' +
-          '      <input type="checkbox" data-toggle-done="' + item.id + '"' + (isDone ? " checked" : "") + ">" +
-          "      <span>Xong</span>" +
-          "    </label>" +
-          "  </div>" +
-          '  <pre class="prompt-pre">' + escapeHtml(promptText) + "</pre>" +
-          '  <div class="prompt-card-actions">' +
-          '    <button type="button" class="btn-editorial btn-editorial-solid btn-compact" data-copy-vi="' + item.id + '">Copy VI</button>' +
-          '    <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" data-copy-en="' + item.id + '">Copy EN</button>' +
-          '    <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" data-open-id="' + item.id + '">Mở khung</button>' +
-          "  </div>" +
-          "</article>"
-        );
-      })
-      .join("");
-
-    dom.promptStudioContainer.innerHTML = banner + '<div class="prompt-grid">' + cards + "</div>";
-    bindStudioExportButtons();
-  }
-
-  function bindStudioExportButtons() {
-    const btnTxt = document.getElementById("studioExportTxtBtn");
-    const btnMd = document.getElementById("studioExportMdBtn");
-    if (btnTxt) {
-      btnTxt.addEventListener("click", function () {
-        downloadAllPrompts("txt");
-      });
-    }
-    if (btnMd) {
-      btnMd.addEventListener("click", function () {
-        downloadAllPrompts("md");
-      });
-    }
-  }
-
   function renderChapterStrip() {
     const buttons = [
       '<button type="button" class="chapter-pill' +
@@ -782,27 +729,19 @@
 
     dom.viewAlbum.classList.toggle("is-active", state.view === "album");
     dom.viewMap.classList.toggle("is-active", state.view === "map");
-    dom.viewPrompts.classList.toggle("is-active", state.view === "prompts");
 
     dom.viewAlbum.setAttribute("aria-selected", String(state.view === "album"));
     dom.viewMap.setAttribute("aria-selected", String(state.view === "map"));
-    dom.viewPrompts.setAttribute("aria-selected", String(state.view === "prompts"));
 
     dom.albumContainer.classList.toggle("is-hidden", state.view !== "album");
     dom.mapContainer.classList.toggle("is-hidden", state.view !== "map");
-    dom.promptStudioContainer.classList.toggle("is-hidden", state.view !== "prompts");
-
-    dom.promptToolsInline.classList.toggle("is-hidden", state.view !== "prompts");
 
     if (state.view === "album") {
       dom.stageNote.textContent = "Tập ảnh trưng bày · Chọn từng khung hình để xem câu chuyện chi tiết";
       renderAlbumView(items);
-    } else if (state.view === "map") {
+    } else {
       dom.stageNote.textContent = "Bản đồ tọa độ · Điểm phát sáng là địa điểm đã có ảnh lên khung";
       renderMapView(items);
-    } else {
-      dom.stageNote.textContent = "Kho 80 prompt · Hỗ trợ chèn ngoại hình cố định và xuất tệp hàng loạt";
-      renderPromptStudio(items);
     }
   }
 
@@ -814,10 +753,22 @@
     }
   }
 
-  function openDetailModal(idOrCover) {
+  function updateUrlHash(idOrCover) {
+    if (!window.history || !window.history.replaceState) return;
+    if (idOrCover === null) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      return;
+    }
+    const nextHash =
+      idOrCover === "cover" ? "#cover" : "#no-" + String(idOrCover).padStart(2, "0");
+    window.history.replaceState(null, "", nextHash);
+  }
+
+  function openDetailModal(idOrCover, skipHashUpdate) {
     state.activeModalId = idOrCover;
-    state.modalLang = state.settings.lang;
-    dom.modalPromptDrawer.open = false;
+    if (!skipHashUpdate) {
+      updateUrlHash(idOrCover);
+    }
     renderDetailModalContent();
     dom.detailModal.classList.remove("is-hidden");
   }
@@ -825,9 +776,6 @@
   function renderDetailModalContent() {
     const target = state.activeModalId;
     if (target === null) return;
-
-    dom.modalTabVi.classList.toggle("is-active", state.modalLang === "vi");
-    dom.modalTabEn.classList.toggle("is-active", state.modalLang === "en");
 
     if (target === "cover") {
       const coverSrc = state.coverPreviewUrl || DATA.cover.image;
@@ -840,9 +788,13 @@
         "</div>";
       const dynImg = document.getElementById("modalDynamicImg");
       const fallback = document.getElementById("modalCoverFallback");
+      dom.modalDownloadBtn.classList.add("is-hidden");
       dynImg.onload = function () {
         dynImg.style.display = "block";
         fallback.style.display = "none";
+        dom.modalDownloadBtn.href = coverSrc;
+        dom.modalDownloadBtn.setAttribute("download", "cover.jpg");
+        dom.modalDownloadBtn.classList.remove("is-hidden");
       };
       dom.modalBadge.textContent = "BÌA TẬP ẢNH · 2016–2026";
       dom.modalCoords.textContent = "Leica 35mm · Kodak Portra 400";
@@ -852,10 +804,7 @@
       dom.modalLandmark.textContent = "Khung cảnh biển núi lúc hoàng hôn vàng ấm";
       dom.modalOutfit.textContent = "Trang phục linen đồng điệu tông kem và cát";
       dom.modalLighting.textContent = "Ánh chiều giờ vàng dịu nhẹ";
-      dom.modalFilePath.textContent = DATA.cover.image;
-      dom.modalPromptText.textContent = formatPrompt(DATA.cover, state.modalLang);
-      dom.modalDoneCheck.checked = false;
-      dom.modalDoneCheck.disabled = true;
+      dom.modalFavBtn.classList.add("is-hidden");
       dom.modalPrevBtn.disabled = true;
       dom.modalNextBtn.disabled = true;
       return;
@@ -877,9 +826,13 @@
 
     const dynImg = document.getElementById("modalDynamicImg");
     const reserved = dom.modalPhotoFrame.querySelector(".reserved-plate");
+    dom.modalDownloadBtn.classList.add("is-hidden");
     dynImg.onload = function () {
       dynImg.style.display = "block";
       if (reserved) reserved.classList.add("is-hidden");
+      dom.modalDownloadBtn.href = src;
+      dom.modalDownloadBtn.setAttribute("download", item.slug + ".jpg");
+      dom.modalDownloadBtn.classList.remove("is-hidden");
     };
 
     dom.modalBadge.textContent = "NO. " + String(item.id).padStart(2, "0") + " · " + item.yearLabel;
@@ -890,10 +843,8 @@
     dom.modalLandmark.textContent = item.landmarkVi;
     dom.modalOutfit.textContent = item.outfitVi;
     dom.modalLighting.textContent = item.lightingVi;
-    dom.modalFilePath.textContent = item.photoPath;
-    dom.modalPromptText.textContent = formatPrompt(item, state.modalLang);
-    dom.modalDoneCheck.disabled = false;
-    dom.modalDoneCheck.checked = state.donePrompts.has(item.id);
+    dom.modalFavBtn.classList.remove("is-hidden");
+    updateModalFavButton(item.id);
     dom.modalPrevBtn.disabled = item.id <= 1;
     dom.modalNextBtn.disabled = item.id >= DATA.destinations.length;
   }
@@ -901,73 +852,7 @@
   function closeDetailModal() {
     dom.detailModal.classList.add("is-hidden");
     state.activeModalId = null;
-  }
-
-  function downloadAllPrompts(ext) {
-    const isMd = ext === "md";
-    const ratio = state.settings.ratio || "4:5";
-    const lines = [];
-
-    if (isMd) {
-      lines.push("# " + (state.settings.coupleTitle || DEFAULT_SETTINGS.coupleTitle));
-      lines.push("");
-      lines.push("> " + (state.settings.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle));
-      lines.push("> Tỷ lệ ảnh: `" + ratio + "` · Phong cách: Leica 35mm / Kodak Portra 400");
-      lines.push("");
-      lines.push("## Ảnh Bìa (`photos/cover.jpg`)");
-      lines.push("");
-      lines.push("**VI:** " + formatPrompt(DATA.cover, "vi"));
-      lines.push("");
-      lines.push("**EN:** " + formatPrompt(DATA.cover, "en"));
-      lines.push("");
-    } else {
-      lines.push((state.settings.coupleTitle || DEFAULT_SETTINGS.coupleTitle).toUpperCase());
-      lines.push("10 YEARS · 80 PLACES (2016–2026) | RATIO: " + ratio);
-      lines.push("=".repeat(72));
-      lines.push("[COVER - photos/cover.jpg]");
-      lines.push("VI: " + formatPrompt(DATA.cover, "vi"));
-      lines.push("EN: " + formatPrompt(DATA.cover, "en"));
-      lines.push("");
-    }
-
-    DATA.destinations.forEach(function (item) {
-      const num = String(item.id).padStart(2, "0");
-      if (isMd) {
-        lines.push("---");
-        lines.push("## #" + num + ". " + item.name + ", " + item.country + " (`" + item.photoPath + "`)");
-        lines.push("- **Giai đoạn:** " + item.yearLabel + " — " + item.chapterTitle);
-        lines.push("");
-        lines.push("**Prompt Tiếng Việt:**");
-        lines.push("```text");
-        lines.push(formatPrompt(item, "vi"));
-        lines.push("```");
-        lines.push("");
-        lines.push("**Prompt English:**");
-        lines.push("```text");
-        lines.push(formatPrompt(item, "en"));
-        lines.push("```");
-        lines.push("");
-      } else {
-        lines.push("-".repeat(72));
-        lines.push("#" + num + " | " + item.yearLabel + " | " + item.name + ", " + item.country + " | File: " + item.photoPath);
-        lines.push("VI: " + formatPrompt(item, "vi"));
-        lines.push("EN: " + formatPrompt(item, "en"));
-        lines.push("");
-      }
-    });
-
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "80-prompts-10-nam-2016-2026." + ext;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1000);
-    showToast("Đã tải xuống bộ 80 prompt (." + ext + ").");
+    updateUrlHash(null);
   }
 
   function handleBatchFileImport(fileList) {
@@ -1037,12 +922,22 @@
   }
 
   function buildSlideshowList() {
-    const readyItems = DATA.destinations.filter(function (d) {
-      return hasReadyPhoto(d.id);
-    });
-    if (state.slideshowOnlyPhotos && readyItems.length > 0) {
-      return readyItems;
+    if (state.slideshowMode === "favorites") {
+      const favItems = DATA.destinations.filter(function (d) {
+        return state.favorites.has(d.id);
+      });
+      if (favItems.length > 0) return favItems;
     }
+    if (state.slideshowMode === "photos" || state.slideshowMode === "favorites") {
+      const readyItems = DATA.destinations.filter(function (d) {
+        return hasReadyPhoto(d.id);
+      });
+      if (readyItems.length > 0) {
+        state.slideshowMode = "photos";
+        return readyItems;
+      }
+    }
+    state.slideshowMode = "all";
     return DATA.destinations.slice();
   }
 
@@ -1050,7 +945,7 @@
     const readyCount = DATA.destinations.filter(function (d) {
       return hasReadyPhoto(d.id);
     }).length;
-    state.slideshowOnlyPhotos = readyCount > 0;
+    state.slideshowMode = readyCount > 0 ? "photos" : "all";
     state.slideshowList = buildSlideshowList();
     state.slideshowIndex = 0;
     state.slideshowPlaying = true;
@@ -1081,9 +976,14 @@
     const total = state.slideshowList.length;
     const num = String(item.id).padStart(2, "0");
 
-    dom.slideModeBtn.textContent = state.slideshowOnlyPhotos
-      ? "Chế độ: Chỉ ảnh đã có (" + total + ")"
-      : "Chế độ: Toàn bộ 80 điểm";
+    if (state.slideshowMode === "favorites") {
+      dom.slideModeBtn.textContent = "Chế độ: Yêu thích (" + total + ")";
+    } else if (state.slideshowMode === "photos") {
+      dom.slideModeBtn.textContent = "Chế độ: Chỉ ảnh đã có (" + total + ")";
+    } else {
+      dom.slideModeBtn.textContent = "Chế độ: Toàn bộ 80 điểm";
+    }
+
     dom.slideshowCounter.textContent = "NO. " + num + " · " + (state.slideshowIndex + 1) + " / " + total;
     dom.slideshowYear.textContent = item.yearLabel + " · " + item.country;
     dom.slideshowTitle.textContent = item.name;
@@ -1112,13 +1012,51 @@
   function openSettingsModal() {
     dom.inputCoupleTitle.value = state.settings.coupleTitle;
     dom.inputCoupleSubtitle.value = state.settings.coupleSubtitle;
-    dom.inputAppearanceVi.value = state.settings.appearanceVi;
-    dom.inputAppearanceEn.value = state.settings.appearanceEn;
     dom.settingsModal.classList.remove("is-hidden");
   }
 
   function closeSettingsModal() {
     dom.settingsModal.classList.add("is-hidden");
+  }
+
+  function openFromUrlHash() {
+    const h = (window.location.hash || "").toLowerCase();
+    if (!h) return;
+    if (h === "#cover") {
+      openDetailModal("cover", true);
+      return;
+    }
+    const m = h.match(/^#no-0?([1-9]|[1-7][0-9]|80)$/);
+    if (m) {
+      openDetailModal(Number(m[1]), true);
+    }
+  }
+
+  function attachSwipe(el, onLeft, onRight) {
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener(
+      "touchstart",
+      function (ev) {
+        if (!ev.touches || !ev.touches.length) return;
+        startX = ev.touches[0].clientX;
+        startY = ev.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      "touchend",
+      function (ev) {
+        if (!ev.changedTouches || !ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - startX;
+        const dy = ev.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      },
+      { passive: true }
+    );
   }
 
   function bindEvents() {
@@ -1127,23 +1065,33 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    dom.footerTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    dom.backToTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        dom.backToTopBtn.classList.toggle("is-hidden", window.scrollY <= 600);
+      },
+      { passive: true }
+    );
+
     dom.btnGoAlbum.addEventListener("click", function () {
       switchView("album", true);
     });
     dom.btnHeroSlideshow.addEventListener("click", openSlideshow);
     dom.btnSlideshow.addEventListener("click", openSlideshow);
-    dom.footerToPrompts.addEventListener("click", function () {
-      switchView("prompts", true);
-    });
+    dom.footerSlideshowBtn.addEventListener("click", openSlideshow);
 
     dom.viewAlbum.addEventListener("click", function () {
       switchView("album", false);
     });
     dom.viewMap.addEventListener("click", function () {
       switchView("map", false);
-    });
-    dom.viewPrompts.addEventListener("click", function () {
-      switchView("prompts", false);
     });
 
     dom.btnThemeToggle.addEventListener("click", function () {
@@ -1170,6 +1118,13 @@
       renderActiveView();
     });
 
+    dom.favoritesToggle.addEventListener("click", function () {
+      state.onlyFavorites = !state.onlyFavorites;
+      dom.favoritesToggle.classList.toggle("is-active", state.onlyFavorites);
+      dom.favoritesToggle.setAttribute("aria-pressed", String(state.onlyFavorites));
+      renderActiveView();
+    });
+
     dom.onlyPhotosToggle.addEventListener("click", function () {
       state.onlyWithPhotos = !state.onlyWithPhotos;
       dom.onlyPhotosToggle.classList.toggle("is-active", state.onlyWithPhotos);
@@ -1180,30 +1135,6 @@
     dom.searchInput.addEventListener("input", function () {
       state.search = dom.searchInput.value;
       renderActiveView();
-    });
-
-    dom.langViBtn.addEventListener("click", function () {
-      state.settings.lang = "vi";
-      saveSettings();
-      applySettingsToUI();
-      renderActiveView();
-    });
-    dom.langEnBtn.addEventListener("click", function () {
-      state.settings.lang = "en";
-      saveSettings();
-      applySettingsToUI();
-      renderActiveView();
-    });
-    dom.ratioSelect.addEventListener("change", function () {
-      state.settings.ratio = dom.ratioSelect.value;
-      saveSettings();
-      renderActiveView();
-      if (state.activeModalId !== null) renderDetailModalContent();
-      showToast("Đã chuyển tỷ lệ prompt sang " + state.settings.ratio);
-    });
-
-    dom.btnExportPrompts.addEventListener("click", function () {
-      downloadAllPrompts("txt");
     });
 
     dom.coverCard.addEventListener("click", function () {
@@ -1223,40 +1154,23 @@
       handleBatchFileImport(dom.batchFileInput.files);
       dom.batchFileInput.value = "";
     });
-
-    dom.modalTryPhotoBtn.addEventListener("click", function () {
-      dom.singleFileInput.click();
-    });
     dom.singleFileInput.addEventListener("change", function () {
       handleSingleFileImport(dom.singleFileInput.files && dom.singleFileInput.files[0]);
       dom.singleFileInput.value = "";
     });
 
-    // Event delegation cho thẻ ảnh & prompt studio
+    // Event delegation cho thẻ ảnh & nút tim yêu thích
     document.addEventListener("click", function (ev) {
+      const favBtn = ev.target.closest("[data-fav-id]");
+      if (favBtn) {
+        ev.stopPropagation();
+        toggleFavorite(Number(favBtn.getAttribute("data-fav-id")));
+        return;
+      }
+
       const openBtn = ev.target.closest("[data-open-id]");
       if (openBtn) {
         openDetailModal(Number(openBtn.getAttribute("data-open-id")));
-        return;
-      }
-
-      const copyViBtn = ev.target.closest("[data-copy-vi]");
-      if (copyViBtn) {
-        const id = Number(copyViBtn.getAttribute("data-copy-vi"));
-        const item = DATA.destinations.find(function (d) {
-          return d.id === id;
-        });
-        if (item) copyText(formatPrompt(item, "vi"), "Đã copy Prompt Tiếng Việt #" + String(id).padStart(2, "0"));
-        return;
-      }
-
-      const copyEnBtn = ev.target.closest("[data-copy-en]");
-      if (copyEnBtn) {
-        const id = Number(copyEnBtn.getAttribute("data-copy-en"));
-        const item = DATA.destinations.find(function (d) {
-          return d.id === id;
-        });
-        if (item) copyText(formatPrompt(item, "en"), "Đã copy Prompt English #" + String(id).padStart(2, "0"));
       }
     });
 
@@ -1267,43 +1181,10 @@
       }
     });
 
-    document.addEventListener("change", function (ev) {
-      const chk = ev.target.closest("[data-toggle-done]");
-      if (!chk) return;
-      const id = Number(chk.getAttribute("data-toggle-done"));
-      if (chk.checked) {
-        state.donePrompts.add(id);
-      } else {
-        state.donePrompts.delete(id);
-      }
-      saveDoneSet();
-      updateProgressUI();
-      renderActiveView();
-    });
-
     // Lightbox controls
     dom.modalCloseBtn.addEventListener("click", closeDetailModal);
     dom.detailModal.addEventListener("click", function (ev) {
       if (ev.target === dom.detailModal) closeDetailModal();
-    });
-    dom.modalTabVi.addEventListener("click", function () {
-      state.modalLang = "vi";
-      renderDetailModalContent();
-    });
-    dom.modalTabEn.addEventListener("click", function () {
-      state.modalLang = "en";
-      renderDetailModalContent();
-    });
-    dom.modalCopyPromptBtn.addEventListener("click", function () {
-      const target =
-        state.activeModalId === "cover"
-          ? DATA.cover
-          : DATA.destinations.find(function (d) {
-              return d.id === state.activeModalId;
-            });
-      if (target) {
-        copyText(formatPrompt(target, state.modalLang), "Đã sao chép Prompt!");
-      }
     });
     dom.modalPrevBtn.addEventListener("click", function () {
       if (typeof state.activeModalId === "number" && state.activeModalId > 1) {
@@ -1315,17 +1196,24 @@
         openDetailModal(state.activeModalId + 1);
       }
     });
-    dom.modalDoneCheck.addEventListener("change", function () {
-      if (typeof state.activeModalId !== "number") return;
-      if (dom.modalDoneCheck.checked) {
-        state.donePrompts.add(state.activeModalId);
-      } else {
-        state.donePrompts.delete(state.activeModalId);
+    dom.modalFavBtn.addEventListener("click", function () {
+      if (typeof state.activeModalId === "number") {
+        toggleFavorite(state.activeModalId);
       }
-      saveDoneSet();
-      updateProgressUI();
-      renderActiveView();
     });
+    dom.modalShareBtn.addEventListener("click", function () {
+      copyText(window.location.href, "Đã sao chép đường dẫn khung hình này!");
+    });
+
+    attachSwipe(
+      dom.detailModal,
+      function () {
+        if (!dom.modalNextBtn.disabled) dom.modalNextBtn.click();
+      },
+      function () {
+        if (!dom.modalPrevBtn.disabled) dom.modalPrevBtn.click();
+      }
+    );
 
     // Settings modal
     dom.btnOpenSettings.addEventListener("click", openSettingsModal);
@@ -1337,11 +1225,8 @@
       ev.preventDefault();
       state.settings.coupleTitle = dom.inputCoupleTitle.value.trim() || DEFAULT_SETTINGS.coupleTitle;
       state.settings.coupleSubtitle = dom.inputCoupleSubtitle.value.trim() || DEFAULT_SETTINGS.coupleSubtitle;
-      state.settings.appearanceVi = dom.inputAppearanceVi.value.trim();
-      state.settings.appearanceEn = dom.inputAppearanceEn.value.trim();
       saveSettings();
       applySettingsToUI();
-      renderActiveView();
       closeSettingsModal();
       showToast("Đã lưu thiết lập tập ảnh.");
     });
@@ -1351,14 +1236,20 @@
       saveSettings();
       applySettingsToUI();
       openSettingsModal();
-      renderActiveView();
       showToast("Đã khôi phục cấu hình mặc định.");
     });
 
     // Cinema Slideshow controls
     dom.slideCloseBtn.addEventListener("click", closeSlideshow);
     dom.slideModeBtn.addEventListener("click", function () {
-      state.slideshowOnlyPhotos = !state.slideshowOnlyPhotos;
+      const hasFavs = state.favorites.size > 0;
+      if (state.slideshowMode === "photos") {
+        state.slideshowMode = hasFavs ? "favorites" : "all";
+      } else if (state.slideshowMode === "favorites") {
+        state.slideshowMode = "all";
+      } else {
+        state.slideshowMode = "photos";
+      }
       state.slideshowList = buildSlideshowList();
       state.slideshowIndex = 0;
       renderSlideshowSlide();
@@ -1380,6 +1271,16 @@
       state.slideshowPlaying = !state.slideshowPlaying;
       startSlideshowTimer();
     });
+
+    attachSwipe(
+      dom.slideshowOverlay,
+      function () {
+        dom.slideNextBtn.click();
+      },
+      function () {
+        dom.slidePrevBtn.click();
+      }
+    );
 
     // Phím tắt điều hướng
     document.addEventListener("keydown", function (ev) {
@@ -1414,7 +1315,8 @@
     updateProgressUI();
     bindEvents();
     renderActiveView();
-    probeInitialPhotos();
+    probeAllPhotos();
+    openFromUrlHash();
   }
 
   init();
