@@ -114,14 +114,18 @@ COVER_DATA = {
         "Ảnh bìa tập ảnh điện ảnh kỷ niệm 10 năm ngày cưới (24/12/2016 – 24/12/2026) qua 80 địa điểm vòng quanh thế giới. "
         "Bố cục tạp chí nghệ thuật Kinfolk tối giản trên khung dọc 2:3: cặp đôi Việt Nam giữ nguyên gương mặt và kiểu tóc từ ảnh tham chiếu, "
         "chú rể mặc suit đen cổ điển phối sơ mi trắng mở 1–2 cúc cổ không cà vạt, cô dâu mặc váy cưới đỏ hoặc trắng tinh khôi thanh lịch, "
-        "ôm nhau dịu dàng nhìn về ống kính trong ánh chiều điện ảnh trong trẻo, làn da sáng mịn tự nhiên hồng hào không ám nâu hay sạm da. "
+        "gương mặt vợ/cô dâu thon gọn thanh thoát đúng tỷ lệ ảnh tham chiếu thực tế, không bị bầu bĩnh hay đầy má; "
+        "hai người tựa sát bên nhau nhìn về ống kính với biểu cảm tự nhiên đúng thần thái ảnh thật, ưu tiên mỉm cười nhẹ khép môi hoặc ánh nhìn bình yên dịu dàng, hạn chế cười mở miệng/hé răng quá nhiều gây khác mặt gốc, "
+        "trong ánh chiều điện ảnh trong trẻo, làn da sáng mịn tự nhiên hồng hào không ám nâu hay sạm da. "
         "Quay bằng máy điện ảnh ARRI Alexa Mini LF ống kính 35mm f/1.8, màu sắc trong sáng tinh tế, hạt mịn nhẹ, không hiệu ứng AI giả. Tỷ lệ khung hình 2:3."
     ),
     "promptEn": (
         "Cinematic editorial photobook cover celebrating a couple's 10th wedding anniversary (24/12/2016 – 24/12/2026) across 80 world destinations. "
         "Minimalist Kinfolk 2:3 vertical portrait layout: Vietnamese couple preserving exact facial features and hair from reference photos, "
         "groom in a tailored black suit with crisp white dress shirt unbuttoned 1-2 buttons at collar and no tie, bride in an elegant flowing bridal gown, "
-        "embracing gently in clean luminous golden cinema light, bright fair natural Asian skin tone with subtle front fill light, zero muddy orange cast, zero dull or tanned skin. "
+        "preserving exact facial identities and natural slim oval jawline for the wife faithful to real reference photos (never chubby cheeks or fuller face), "
+        "embracing gently with natural understated expression true to real-life photos, favoring a gentle closed-mouth smile or serene warm gaze and avoiding wide open-mouth or teeth-showing smiles that distort likeness, "
+        "in clean luminous golden cinema light, bright fair natural Asian skin tone with subtle front fill light, zero muddy orange cast, zero dull or tanned skin. "
         "Shot on ARRI Alexa Mini LF 35mm f/1.8 cinema lens, crisp true-to-life highlights, natural skin texture, no plastic AI look --ar 2:3"
     ),
 }
@@ -131,10 +135,11 @@ def build_prompt_vi(item: dict, chapter: dict) -> str:
     wedding_tag = " [ẢNH CƯỚI KỶ NIỆM 10 NĂM]" if item.get("isWeddingShot") else ""
     return (
         f"Ảnh chụp điện ảnh đời thực cặp đôi Việt Nam{wedding_tag}, giữ nguyên gương mặt, đường nét và kiểu tóc từ ảnh tham chiếu, "
+        f"gương mặt vợ/cô dâu thon gọn thanh thoát đúng tỷ lệ ảnh tham chiếu thực tế, không bị bầu bĩnh hay đầy má, "
         f"{chapter['stageVi']}. Đang du lịch tại {item['name']} ({item['country']}), hậu cảnh nổi bật với "
         f"{item['landmarkVi']}, không gian có chiều sâu tự nhiên, ít người qua lại để nổi bật hai nhân vật. "
         f"Trang phục: {item['outfitVi']}, tông màu hài hòa và tinh tế với khung cảnh. "
-        f"Hành động tự nhiên: {item['actionVi']}, biểu cảm chân thật rạng rỡ, không tạo dáng gượng gạo. "
+        f"Hành động tự nhiên: {item['actionVi']}, biểu cảm tự nhiên đúng thần thái ảnh thật, ưu tiên mỉm cười nhẹ khép môi hoặc ánh nhìn bình yên dịu dàng, hạn chế cười mở miệng/hé răng quá nhiều gây khác mặt gốc, không tạo dáng gượng gạo. "
         f"Ánh sáng & thời điểm: {item['lightingVi']}, kết hợp ánh sáng bù mặt dịu nhẹ giúp gương mặt hai người luôn sáng rõ, "
         f"làn da trắng sáng hồng hào tự nhiên, tuyệt đối không bị tối sạm hay ám vàng nâu. "
         f"Góc máy {item['cameraVi']}, quay chụp bằng hệ máy điện ảnh ARRI Alexa 35mm Cinema Lens, màu sắc điện ảnh trong trẻo, "
@@ -147,10 +152,10 @@ def build_prompt_en(item: dict, chapter: dict) -> str:
     wedding_note = "10th wedding anniversary bridal travel portrait, " if item.get("isWeddingShot") else ""
     return (
         f"Luminous cinematic travel photograph ({wedding_note}24/12/2016 – 24/12/2026) of a Vietnamese couple, preserving exact facial identities, "
-        f"features, and hairstyles from reference photos, {chapter['stageEn']}. Visiting {item['nameEn']}, {item['countryEn']}, with {item['landmarkEn']} "
+        f"features, hairstyles, and natural slim oval jawline for the wife faithful to real reference photos (never chubby cheeks or fuller face), {chapter['stageEn']}. Visiting {item['nameEn']}, {item['countryEn']}, with {item['landmarkEn']} "
         f"clearly visible in the background, natural spatial depth, quiet uncrowded atmosphere keeping focus on the couple. "
         f"Wearing {item['outfitEn']}, color palette harmonized naturally with the scenery. "
-        f"Natural pose and interaction: {item['actionEn']}, genuine relaxed emotion without stiff posing. "
+        f"Natural pose and interaction: {item['actionEn']}, natural understated expression true to real-life photos, favoring a gentle closed-mouth smile or serene warm gaze, avoiding wide open-mouth or teeth-showing smiles that distort likeness, without stiff posing. "
         f"Lighting: {item['lightingEn']}, balanced with clean soft front-fill lighting so both faces are bright, clear, and luminous with fair natural Asian skin tones, "
         f"zero dark shadows on faces, zero muddy orange/brown cast, zero dull or tanned skin. "
         f"Camera & cinema grade: {item['cameraEn']}, shot on ARRI Alexa Mini LF 35mm prime cinema lens, crisp clean highlights, natural skin texture and fabric details, "
