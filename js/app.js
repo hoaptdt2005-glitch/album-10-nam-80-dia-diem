@@ -484,7 +484,7 @@
             '  <div class="plate-frame">' +
             '    <div class="plate-inner">' +
             '      <button type="button" class="fav-pin-btn' + (isFav ? " is-active" : "") + '" data-fav-id="' + item.id + '" aria-label="Yêu thích" aria-pressed="' + isFav + '">&#9829;</button>' +
-            '      <img class="plate-img' + (ready ? " is-loaded" : "") + '" data-img-id="' + item.id + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.name) + '"' + loadingAttr + ">" +
+            '      <img class="plate-img' + (ready ? " is-loaded" : "") + '" data-img-id="' + item.id + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.name) + '" width="1920" height="1280" decoding="async"' + loadingAttr + ">" +
             (ready ? "" : renderReservedFrame(item, "Chờ khung hình")) +
             '      <div class="plate-hover-veil">' +
             '        <p class="veil-quote">“' + escapeHtml(item.captionVi) + '”</p>' +
@@ -679,7 +679,7 @@
       pin.addEventListener("mouseenter", function () {
         if (!hoverCard) return;
         const thumbHtml = hasReadyPhoto(item.id)
-          ? '<img class="map-hover-thumb" src="' + escapeHtml(getPhotoSource(item)) + '" alt="">'
+          ? '<img class="map-hover-thumb" src="' + escapeHtml(getPhotoSource(item)) + '" alt="" width="66" height="44" decoding="async">'
           : "";
         hoverCard.innerHTML =
           thumbHtml +
@@ -790,7 +790,7 @@
       dom.modalPhotoFrame.innerHTML =
         '<img id="modalDynamicImg" src="' +
         escapeHtml(coverSrc) +
-        '" alt="Ảnh bìa" style="display:none">' +
+        '" alt="Ảnh bìa" width="1280" height="1920" decoding="async" style="display:none">' +
         '<div class="cover-placeholder" id="modalCoverFallback">' +
         dom.coverPlaceholder.innerHTML +
         "</div>";
@@ -829,7 +829,7 @@
       escapeHtml(src) +
       '" alt="' +
       escapeHtml(item.name) +
-      '" style="display:none">' +
+      '" width="1920" height="1280" decoding="async" style="display:none">' +
       renderReservedFrame(item, "Chờ khung hình");
 
     const dynImg = document.getElementById("modalDynamicImg");
@@ -1005,7 +1005,7 @@
       escapeHtml(src) +
       '" alt="' +
       escapeHtml(item.name) +
-      '" style="display:none">' +
+      '" decoding="async" style="display:none">' +
       renderReservedFrame(item, "Chờ khung hình");
 
     const img = document.getElementById("slideDynamicImg");
