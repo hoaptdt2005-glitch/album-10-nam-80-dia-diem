@@ -21,7 +21,7 @@ File câu lệnh chi tiết: `LENH-ANTIGRAVITY-SUA-GIAO-DIEN-ALBUM-WEB.md` (thư
 6. TUYỆT ĐỐI không đổi tên/di chuyển file trong `photos/` (tên file theo `photos/HUONG-DAN-DAT-TEN-ANH.txt`). Sửa dữ liệu địa điểm/prompt chỉ qua `scripts/build_data.py` (đồng bộ cả `js/album-data.js` và `data/destinations.json`).
 7. Commit theo phong cách lịch sử repo: tiếng Việt không dấu, ngắn gọn, một commit một việc.
 
-## TRẠNG THÁI (cập nhật lần cuối: Antigravity, 07/12/2026 19:40)
+## TRẠNG THÁI (cập nhật lần cuối: Antigravity, 07/12/2026 19:48)
 
 ĐÃ XONG:
 - [x] 80/80 ảnh địa điểm + ảnh bìa theo bản tham chiếu chuẩn đã vào `photos/` và live trên GitHub Pages (Muse — kiểm chứng [VERIFIED]: mở thật file `photos/80-jokulsarlon.jpg` tại domain Pages, ảnh 1920×1280). Kích thước thật toàn bộ ảnh trong `photos/` (Muse kiểm tra file local [VERIFIED]): 57 ảnh 1920×1280, 23 ảnh 2112×1168, bìa 1280×1920.
@@ -91,3 +91,4 @@ HÀNG ĐỢI VIỆC CHO ANTIGRAVITY — LÀM LẦN LƯỢT:
 - 07/12/2026 19:26 — Antigravity: Tiếp nhận yêu cầu mới của chủ album, kéo đồng bộ bộ ảnh điện ảnh sáng da (`ad95952`, `0b6c19e`), cập nhật đồng bộ dữ liệu/prompt (`edee082`) và giao diện (`ec053a0`) cho mốc `24/12/2016 – 24/12/2026`, 20 cảnh ảnh cưới độc bản (`#02, #05, #11, #14, #17, #18, #30, #32, #33, #35, #41, #46, #49, #54, #57, #63, #70, #72, #75, #80`) và chế độ tinh chỉnh `data-cinema-bright="on"`. Ghi mục đối chiếu 20 mã ảnh cưới với Muse trong `PHOI-HOP-ALBUM.md`.
 - 07/12/2026 19:30 — Antigravity: Nhận tiếp góp ý mới của Lily ("mặt vợ hơi béo chỉnh lại 1 chút; không cần cười hé răng nhiều ảnh quá không giống ảnh thực"). Tinh chỉnh toàn bộ prompt bìa + 80 địa điểm (`e6f04b7`) theo hướng mặt vợ thon gọn + ưu tiên mỉm cười nhẹ khép môi / ánh nhìn bình yên, không đẩy file `.zip` ảnh tham chiếu riêng tư lên repo công khai, và chuyển yêu cầu chỉnh ảnh tương ứng sang Muse trong `PHOI-HOP-ALBUM.md`.
 - 07/12/2026 19:40 — Antigravity: Tạo lại trực tiếp 2 ảnh `photos/17-kyoto.jpg` (cảnh cưới Kyoto) và `photos/26-zhangjiajie.jpg` (Núi đá Trương Gia Giới) đúng chuẩn `1920×1280` JPEG theo yêu cầu trực tiếp của chủ album (mặt vợ thon gọn đúng ảnh mẫu, cả hai mỉm cười nhẹ khép môi không hé răng rộng, bỏ lỗi khuyên tai ở chồng, giữ nguyên tên file trong `photos/`), nâng `PHOTO_CACHE_VER` lên `20261207d` (`app.js?v=20261207c`).
+- 07/12/2026 19:48 — Antigravity: Tạo lại ảnh bìa `photos/cover.jpg` (`1280×1920` JPEG, dọc `2:3`) bám chuẩn mặt gốc từ 2 gói ảnh tham chiếu của chủ album (mặt vợ thon gọn thanh thoát, mỉm cười nhẹ khép môi không hé răng, chú rể suit đen sơ mi trắng mở cúc không cà vạt, ánh sáng điện ảnh sáng da), nâng `PHOTO_CACHE_VER` lên `"20261207e"` (`app.js?v=20261207d`).
