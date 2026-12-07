@@ -1569,3 +1569,64 @@ select {
     padding: 16px;
   }
 }
+
+/* ================= PRINT ALBUM ================= */
+@media print {
+  * {
+    box-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .paper-grain,
+  .topbar,
+  .filter-bar,
+  .hero-actions,
+  .stage-status,
+  .fav-pin-btn,
+  .plate-hover-veil,
+  .cover-corner-tag,
+  .cover-open-hint,
+  .back-to-top,
+  .toast,
+  .modal-backdrop,
+  .cinema-overlay,
+  .monograph-footer .footer-actions {
+    display: none !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero {
+    padding: 18px 0 24px;
+  }
+
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .exhibit-card,
+  .chapter-opener,
+  .monograph-cover {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .plate-frame,
+  .cover-mat {
+    border-color: #cccccc;
+    background: #ffffff;
+  }
+}
