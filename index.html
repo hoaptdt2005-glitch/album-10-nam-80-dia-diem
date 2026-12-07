@@ -1,257 +1,296 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>10 Years · 80 Places (2016–2026) — Album Kỷ Niệm Cặp Đôi</title>
-  <meta name="description" content="Web album kỷ niệm 10 năm cặp đôi (2016–2026) qua 80 địa điểm vòng quanh thế giới, tích hợp kho 80 prompt AI chi tiết song ngữ VI/EN và bản đồ hành trình.">
-  <meta property="og:title" content="10 Years · 80 Places (2016–2026) — Album Kỷ Niệm Cặp Đôi">
-  <meta property="og:description" content="Hành trình 10 năm · 80 địa điểm vòng quanh thế giới kèm bộ 80 prompt AI đồng bộ gương mặt.">
+  <title>10 Years · 80 Places (2016–2026) — Tập Ảnh Kỷ Niệm Mười Năm</title>
+  <meta name="description" content="Tập ảnh kỷ niệm 10 năm cặp đôi (2016–2026) qua 80 địa điểm vòng quanh thế giới, kèm bản đồ hành trình và kho 80 prompt song ngữ.">
+  <meta property="og:title" content="10 Years · 80 Places (2016–2026) — Tập Ảnh Kỷ Niệm Mười Năm">
+  <meta property="og:description" content="Hành trình 10 năm · 80 địa điểm vòng quanh thế giới — Leica 35mm · Kodak Portra 400.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="hero">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-monogram" id="brandHomeLink" aria-label="Về đầu trang">
+        <span class="brand-roman">X</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-years">2016 — 2026</span>
+      </a>
+
+      <nav class="topbar-tabs" role="tablist" aria-label="Chế độ trưng bày">
+        <button type="button" class="nav-tab is-active" id="viewAlbum" role="tab" aria-selected="true">Tập Ảnh</button>
+        <button type="button" class="nav-tab" id="viewMap" role="tab" aria-selected="false">Bản Đồ</button>
+        <button type="button" class="nav-tab" id="viewPrompts" role="tab" aria-selected="false">Kho Prompt</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" id="btnSlideshow" title="Trình chiếu toàn màn hình">Trình chiếu</button>
+        <button type="button" class="tool-btn" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối">Giao diện tối</button>
+        <button type="button" class="tool-btn" id="btnLocalImport" title="Ghép thử ảnh từ máy tính">Ghép ảnh</button>
+        <button type="button" class="tool-btn" id="btnOpenSettings" title="Tùy chỉnh tên và mô tả">Tùy chỉnh</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-kicker">10 YEARS · 80 PLACES · 2016 – 2026</div>
+        <div class="hero-kicker">
+          <span class="kicker-line"></span>
+          <span>KỶ NIỆM MƯỜI NĂM · 2016 — 2026</span>
+        </div>
+
         <h1 class="hero-title" id="coupleTitle">Hành Trình Của Hai Đứa</h1>
         <p class="hero-subtitle" id="coupleSubtitle">
           Mười năm đi qua tám mươi miền đất — từ những chuyến xe tuổi đôi mươi đến dưới bầu trời cực quang.
         </p>
 
-        <div class="progress-panel">
-          <div class="progress-head">
-            <span id="progressText">0 / 80 ảnh đã lên khung</span>
-            <span id="promptDoneText">0 / 80 prompt đã đánh dấu</span>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-value">10</span>
+            <span class="metric-label">Năm đồng hành</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressBar"></div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value">80</span>
+            <span class="metric-label">Địa điểm thế giới</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value">5</span>
+            <span class="metric-label">Châu lục</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item metric-progress">
+            <div class="metric-progress-head">
+              <span id="progressText">0 / 80 khung hình</span>
+            </div>
+            <div class="thin-track">
+              <div class="thin-fill" id="progressBar"></div>
+            </div>
+            <span class="metric-sub" id="promptDoneText">0 / 80 đã đánh dấu</span>
           </div>
         </div>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" id="btnGoAlbum">Xem Album</button>
-          <button type="button" class="btn btn-secondary" id="btnGoPrompts">Kho 80 Prompt</button>
-          <button type="button" class="btn btn-secondary" id="btnGoMap">Bản Đồ Thế Giới</button>
-          <button type="button" class="btn btn-outline" id="btnSlideshow">Trình Chiếu</button>
-          <button type="button" class="btn btn-outline" id="btnLocalImport">Thử Ảnh Từ Máy</button>
-          <button type="button" class="btn btn-outline" id="btnExportPrompts">Tải 80 Prompt (.txt)</button>
-          <button type="button" class="btn btn-ghost" id="btnOpenSettings">Tùy Chỉnh Album</button>
+          <button type="button" class="btn-editorial btn-editorial-solid" id="btnGoAlbum">Khám Phá Tập Ảnh</button>
+          <button type="button" class="btn-editorial btn-editorial-ghost" id="btnHeroSlideshow">Trình Chiếu Điện Ảnh</button>
         </div>
 
         <input type="file" id="batchFileInput" accept="image/*" multiple hidden>
         <input type="file" id="singleFileInput" accept="image/*" hidden>
       </div>
 
-      <div class="hero-cover-wrap">
-        <article class="cover-card" id="coverCard">
-          <div class="cover-media" id="coverMedia">
-            <img src="photos/cover.jpg" alt="Ảnh bìa album kỷ niệm 10 năm" id="coverImg" class="cover-real-img">
-            <div class="cover-placeholder" id="coverPlaceholder">
-              <div class="cover-frame-inner">
-                <span class="cover-badge">PHOTOBOOK COVER</span>
-                <div class="cover-emblem">10</div>
-                <div class="cover-years">2016 — 2026</div>
-                <div class="cover-caption">80 Destinations Around The World</div>
-                <div class="cover-file-hint">Đặt file ảnh tại <code>photos/cover.jpg</code></div>
+      <div class="hero-cover-col">
+        <figure class="monograph-cover" id="coverCard" tabindex="0" role="button" aria-label="Mở ảnh bìa tập ảnh">
+          <div class="cover-mat">
+            <div class="cover-frame">
+              <img src="photos/cover.jpg" alt="Ảnh bìa tập ảnh kỷ niệm 10 năm" id="coverImg" class="cover-real-img">
+              <div class="cover-placeholder" id="coverPlaceholder">
+                <div class="cover-placeholder-inner">
+                  <span class="mono-label">MONOGRAPH COVER</span>
+                  <div class="cover-roman">X</div>
+                  <div class="cover-years-display">2016 — 2026</div>
+                  <div class="cover-sub-display">80 Destinations Around The World</div>
+                </div>
               </div>
+              <span class="cover-corner-tag">BÌA · 2016–2026</span>
             </div>
           </div>
-          <div class="cover-footer">
-            <div>
-              <strong class="cover-foot-title">Ảnh Bìa Album (photos/cover.jpg)</strong>
-              <p class="cover-foot-note">Leica 35mm · Kodak Portra 400 · Kinfolk Editorial</p>
-            </div>
-            <div class="cover-foot-actions">
-              <button type="button" class="btn btn-sm btn-secondary" id="btnCopyCoverPrompt">Copy Prompt Bìa</button>
-              <button type="button" class="btn btn-sm btn-outline" id="btnViewCoverPrompt">Xem Prompt</button>
-            </div>
-          </div>
-        </article>
+          <figcaption class="cover-caption-line">
+            <span>Tập I–X · Leica 35mm / Kodak Portra 400</span>
+            <span class="cover-open-hint">Nhấn để mở &rarr;</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-  </header>
+  </section>
 
-  <nav class="toolbar" aria-label="Điều hướng và lọc album">
-    <div class="container toolbar-inner">
-      <div class="view-tabs" role="tablist">
-        <button type="button" class="tab-btn is-active" id="viewAlbum" role="tab" aria-selected="true">Album Photobook</button>
-        <button type="button" class="tab-btn" id="viewPrompts" role="tab" aria-selected="false">Prompt Studio (80)</button>
-        <button type="button" class="tab-btn" id="viewMap" role="tab" aria-selected="false">Bản Đồ Hành Trình</button>
-      </div>
-
-      <div class="filter-controls">
-        <label class="sr-only" for="yearFilter">Lọc theo năm</label>
-        <select id="yearFilter" class="control-select">
-          <option value="all">Tất cả 10 năm (80 điểm)</option>
-        </select>
-
-        <label class="sr-only" for="continentFilter">Lọc theo châu lục</label>
-        <select id="continentFilter" class="control-select">
-          <option value="all">Tất cả châu lục</option>
-          <option value="Châu Á">Châu Á</option>
-          <option value="Châu Âu">Châu Âu</option>
-          <option value="Châu Mỹ">Châu Mỹ</option>
-          <option value="Châu Phi">Châu Phi</option>
-          <option value="Châu Đại Dương">Châu Đại Dương</option>
-        </select>
-
-        <div class="search-box">
-          <input type="search" id="searchInput" class="control-input" placeholder="Tìm địa điểm, quốc gia, trang phục...">
-        </div>
-
-        <div class="lang-switch" title="Ngôn ngữ prompt mặc định">
-          <button type="button" class="pill-btn is-active" id="langViBtn">VI</button>
-          <button type="button" class="pill-btn" id="langEnBtn">EN</button>
-        </div>
-
-        <label class="sr-only" for="ratioSelect">Tỷ lệ khung hình prompt</label>
-        <select id="ratioSelect" class="control-select control-select-sm" title="Tỷ lệ ảnh áp dụng khi copy prompt">
-          <option value="4:5">4:5</option>
-          <option value="16:9">16:9</option>
-          <option value="3:4">3:4</option>
-        </select>
-      </div>
-    </div>
-  </nav>
-
-  <main class="main-content">
+  <section class="filter-bar" aria-label="Mục lục 10 năm và bộ lọc">
     <div class="container">
-      <div class="result-bar">
-        <span id="resultSummary">Đang hiển thị 80 / 80 địa điểm</span>
-        <span class="result-tip">Mẹo: ảnh đặt vào thư mục <code>photos/</code> đúng tên sẽ tự động lên khung khi mở web hoặc deploy GitHub Pages.</span>
+      <div class="chapter-strip" id="chapterStrip" role="tablist" aria-label="Chọn chương theo năm"></div>
+
+      <div class="filter-subrow">
+        <div class="continent-strip" id="continentStrip" aria-label="Lọc theo châu lục">
+          <button type="button" class="chip-btn is-active" data-continent="all">Tất cả</button>
+          <button type="button" class="chip-btn" data-continent="Châu Á">Châu Á</button>
+          <button type="button" class="chip-btn" data-continent="Châu Âu">Châu Âu</button>
+          <button type="button" class="chip-btn" data-continent="Châu Mỹ">Châu Mỹ</button>
+          <button type="button" class="chip-btn" data-continent="Châu Phi">Châu Phi</button>
+          <button type="button" class="chip-btn" data-continent="Châu Đại Dương">Châu Đại Dương</button>
+        </div>
+
+        <div class="filter-right">
+          <button type="button" class="chip-btn chip-toggle" id="onlyPhotosToggle" aria-pressed="false">Chỉ ảnh đã có</button>
+
+          <div class="search-wrap">
+            <input type="search" id="searchInput" class="search-field" placeholder="Tìm địa danh, quốc gia...">
+          </div>
+
+          <div class="prompt-tools-inline is-hidden" id="promptToolsInline">
+            <div class="lang-toggle" title="Ngôn ngữ prompt">
+              <button type="button" class="mini-pill is-active" id="langViBtn">VI</button>
+              <button type="button" class="mini-pill" id="langEnBtn">EN</button>
+            </div>
+            <label class="sr-only" for="ratioSelect">Tỷ lệ khung hình prompt</label>
+            <select id="ratioSelect" class="ratio-select" title="Tỷ lệ khung hình">
+              <option value="4:5">4:5</option>
+              <option value="3:4">3:4</option>
+              <option value="16:9">16:9</option>
+            </select>
+            <button type="button" class="chip-btn" id="btnExportPrompts">Tải .txt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-stage">
+    <div class="container">
+      <div class="stage-status">
+        <span id="resultSummary">Hiển thị 80 / 80 địa điểm</span>
+        <span class="stage-note" id="stageNote">Tập ảnh trưng bày · Chọn từng khung hình để xem câu chuyện chi tiết</span>
       </div>
 
       <section id="albumContainer" class="view-section"></section>
-
-      <section id="promptStudioContainer" class="view-section is-hidden"></section>
-
       <section id="mapContainer" class="view-section is-hidden"></section>
+      <section id="promptStudioContainer" class="view-section is-hidden"></section>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="monograph-footer">
+    <div class="container footer-grid">
       <div>
-        <strong>10 Years · 80 Places (2016–2026)</strong>
-        <p>Tĩnh 100% — sẵn sàng chạy cục bộ và deploy miễn phí trên GitHub Pages.</p>
+        <div class="footer-brand">X · 10 YEARS · 80 PLACES (2016–2026)</div>
+        <p class="footer-copy">Ấn bản web kỷ niệm hành trình mười năm. Toàn bộ dữ liệu 80 địa điểm được lưu trữ tĩnh trên GitHub Pages.</p>
       </div>
-      <div class="footer-links">
-        <a href="prompts/80-prompts-vi-en.md" target="_blank" rel="noopener">Mở file 80-prompts-vi-en.md</a>
+      <div class="footer-actions">
+        <button type="button" class="footer-link-btn" id="footerToPrompts">Mở Kho 80 Prompt</button>
+        <a href="prompts/80-prompts-vi-en.md" target="_blank" rel="noopener">Tài liệu Markdown</a>
         <a href="data/destinations.json" target="_blank" rel="noopener">Dữ liệu JSON</a>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Lightbox Chi Tiết Địa Điểm -->
+  <!-- Lightbox Chi Tiết Triển Lãm -->
   <div class="modal-backdrop is-hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">&times;</button>
+    <div class="exhibit-modal">
+      <button type="button" class="exhibit-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">&times;</button>
 
-      <div class="modal-grid">
-        <div class="modal-media-col">
-          <div class="modal-photo-frame" id="modalPhotoFrame"></div>
-          <div class="modal-media-actions">
-            <button type="button" class="btn btn-sm btn-secondary" id="modalTryPhotoBtn">Thử ghép ảnh từ máy</button>
-            <button type="button" class="btn btn-sm btn-outline" id="modalPrevBtn">&larr; Trước</button>
-            <button type="button" class="btn btn-sm btn-outline" id="modalNextBtn">Sau &rarr;</button>
+      <div class="exhibit-layout">
+        <div class="exhibit-media-col">
+          <div class="exhibit-frame" id="modalPhotoFrame"></div>
+          <div class="exhibit-nav">
+            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalPrevBtn">&larr; Khung trước</button>
+            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalTryPhotoBtn">Thử ảnh từ máy</button>
+            <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="modalNextBtn">Khung sau &rarr;</button>
           </div>
         </div>
 
-        <div class="modal-info-col">
-          <div class="modal-meta-row">
-            <span class="badge" id="modalBadge"></span>
-            <span class="coords-tag" id="modalCoords"></span>
+        <div class="exhibit-info-col">
+          <div class="exhibit-meta">
+            <span class="exhibit-badge" id="modalBadge"></span>
+            <span class="exhibit-coords" id="modalCoords"></span>
           </div>
-          <h2 class="modal-title" id="modalTitle"></h2>
-          <p class="modal-subtitle" id="modalCountry"></p>
-          <blockquote class="modal-caption" id="modalCaption"></blockquote>
+          <h2 class="exhibit-title" id="modalTitle"></h2>
+          <p class="exhibit-country" id="modalCountry"></p>
+          <blockquote class="exhibit-caption" id="modalCaption"></blockquote>
 
-          <div class="modal-specs">
-            <div><strong>Bối cảnh:</strong> <span id="modalLandmark"></span></div>
-            <div><strong>Trang phục:</strong> <span id="modalOutfit"></span></div>
-            <div><strong>Ánh sáng:</strong> <span id="modalLighting"></span></div>
-            <div><strong>Tên file chuẩn:</strong> <code id="modalFilePath"></code></div>
-          </div>
+          <dl class="exhibit-specs">
+            <div class="spec-row"><dt>Bối cảnh</dt><dd id="modalLandmark"></dd></div>
+            <div class="spec-row"><dt>Trang phục</dt><dd id="modalOutfit"></dd></div>
+            <div class="spec-row"><dt>Ánh sáng</dt><dd id="modalLighting"></dd></div>
+          </dl>
 
-          <div class="modal-prompt-box">
-            <div class="modal-prompt-head">
-              <div class="prompt-tabs">
-                <button type="button" class="pill-btn is-active" id="modalTabVi">Prompt Tiếng Việt</button>
-                <button type="button" class="pill-btn" id="modalTabEn">Prompt English</button>
+          <details class="exhibit-prompt-drawer" id="modalPromptDrawer">
+            <summary class="drawer-summary">
+              <span>Công cụ Prompt &amp; File lưu trữ</span>
+              <code id="modalFilePath"></code>
+            </summary>
+            <div class="drawer-body">
+              <div class="drawer-controls">
+                <div class="lang-toggle">
+                  <button type="button" class="mini-pill is-active" id="modalTabVi">Tiếng Việt</button>
+                  <button type="button" class="mini-pill" id="modalTabEn">English</button>
+                </div>
+                <button type="button" class="btn-editorial btn-editorial-solid btn-compact" id="modalCopyPromptBtn">Copy Prompt</button>
               </div>
-              <button type="button" class="btn btn-sm btn-primary" id="modalCopyPromptBtn">Copy Prompt</button>
+              <pre class="drawer-prompt-text" id="modalPromptText"></pre>
+              <label class="drawer-check">
+                <input type="checkbox" id="modalDoneCheck">
+                <span>Đánh dấu đã hoàn thiện ảnh cho địa điểm này</span>
+              </label>
             </div>
-            <pre class="modal-prompt-text" id="modalPromptText"></pre>
-          </div>
-
-          <div class="modal-footer-check">
-            <label class="checkbox-label">
-              <input type="checkbox" id="modalDoneCheck">
-              <span>Đánh dấu đã tạo xong ảnh cho địa điểm này</span>
-            </label>
-          </div>
+          </details>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Tùy Chỉnh Album & Ngoại Hình Cố Định -->
+  <!-- Modal Tùy Chỉnh Ấn Bản -->
   <div class="modal-backdrop is-hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
-    <div class="modal-card modal-card-sm">
-      <button type="button" class="modal-close" id="settingsCloseBtn" aria-label="Đóng cài đặt">&times;</button>
-      <h2 id="settingsHeading" class="settings-title">Tùy Chỉnh Album &amp; Ngoại Hình Cặp Đôi</h2>
-      <p class="settings-desc">Thông tin lưu trên trình duyệt của bạn và tự động chèn vào mọi prompt khi sao chép hoặc tải xuống.</p>
+    <div class="settings-modal-card">
+      <button type="button" class="exhibit-close" id="settingsCloseBtn" aria-label="Đóng cài đặt">&times;</button>
+      <div class="hero-kicker">CÁ NHÂN HÓA TẬP ẢNH</div>
+      <h2 id="settingsHeading" class="settings-heading">Tùy Chỉnh Tiêu Đề &amp; Mô Tả Cặp Đôi</h2>
+      <p class="settings-desc">Thiết lập được lưu cục bộ trên trình duyệt của bạn và tự động áp dụng khi xuất hoặc sao chép prompt.</p>
 
       <form id="settingsForm" class="settings-form">
-        <div class="form-group">
-          <label for="inputCoupleTitle">Tiêu đề Album / Tên cặp đôi</label>
+        <div class="field-group">
+          <label for="inputCoupleTitle">Tiêu đề tập ảnh / Tên cặp đôi</label>
           <input type="text" id="inputCoupleTitle" placeholder="Ví dụ: Minh &amp; Linh · 10 Năm Thanh Xuân">
         </div>
-
-        <div class="form-group">
-          <label for="inputCoupleSubtitle">Câu đề từ dưới tiêu đề</label>
+        <div class="field-group">
+          <label for="inputCoupleSubtitle">Lời đề từ mở đầu</label>
           <textarea id="inputCoupleSubtitle" rows="2"></textarea>
         </div>
-
-        <div class="form-group">
-          <label for="inputAppearanceVi">Mô tả ngoại hình cố định (Tiếng Việt — chèn vào Prompt VI)</label>
-          <textarea id="inputAppearanceVi" rows="2" placeholder="Ví dụ: nam cao 1m75 tóc ngắn gọn gàng đeo kính mỏng, nữ cao 1m62 tóc dài nâu hạt dẻ"></textarea>
+        <div class="field-group">
+          <label for="inputAppearanceVi">Mô tả ngoại hình cố định (Tiếng Việt)</label>
+          <textarea id="inputAppearanceVi" rows="2" placeholder="Ví dụ: nam tóc ngắn gọn gàng, nữ tóc dài gợn sóng"></textarea>
         </div>
-
-        <div class="form-group">
-          <label for="inputAppearanceEn">Fixed Appearance Note (English — chèn vào Prompt EN)</label>
-          <textarea id="inputAppearanceEn" rows="2" placeholder="e.g., young man 175cm short dark hair thin glasses, young woman 162cm long chestnut hair"></textarea>
+        <div class="field-group">
+          <label for="inputAppearanceEn">Fixed Appearance Note (English)</label>
+          <textarea id="inputAppearanceEn" rows="2" placeholder="e.g., short dark buzz cut hair, long wavy dark hair"></textarea>
         </div>
-
         <div class="settings-actions">
-          <button type="button" class="btn btn-outline" id="btnResetSettings">Khôi phục mặc định</button>
-          <button type="submit" class="btn btn-primary">Lưu Tùy Chỉnh</button>
+          <button type="button" class="btn-editorial btn-editorial-ghost btn-compact" id="btnResetSettings">Khôi phục mặc định</button>
+          <button type="submit" class="btn-editorial btn-editorial-solid btn-compact">Lưu Thiết Lập</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Trình chiếu toàn màn hình -->
-  <div class="slideshow-overlay is-hidden" id="slideshowOverlay" role="dialog" aria-modal="true" aria-label="Trình chiếu album">
-    <div class="slideshow-top">
-      <div class="slideshow-counter" id="slideshowCounter">#01 / 80</div>
-      <div class="slideshow-controls">
-        <button type="button" class="btn btn-sm btn-outline-light" id="slidePrevBtn">&larr;</button>
-        <button type="button" class="btn btn-sm btn-outline-light" id="slideToggleBtn">Tạm dừng</button>
-        <button type="button" class="btn btn-sm btn-outline-light" id="slideNextBtn">&rarr;</button>
-        <button type="button" class="btn btn-sm btn-outline-light" id="slideCloseBtn">Đóng (Esc)</button>
+  <!-- Cinema Slideshow -->
+  <div class="cinema-overlay is-hidden" id="slideshowOverlay" role="dialog" aria-modal="true" aria-label="Trình chiếu điện ảnh">
+    <div class="cinema-backdrop" id="slideshowBackdrop" aria-hidden="true"></div>
+
+    <div class="cinema-top">
+      <div class="cinema-counter" id="slideshowCounter">#01 / 80</div>
+      <div class="cinema-controls">
+        <button type="button" class="cinema-btn" id="slideModeBtn">Chế độ: Chỉ ảnh đã có</button>
+        <button type="button" class="cinema-btn" id="slidePrevBtn">&larr;</button>
+        <button type="button" class="cinema-btn" id="slideToggleBtn">Tạm dừng</button>
+        <button type="button" class="cinema-btn" id="slideNextBtn">&rarr;</button>
+        <button type="button" class="cinema-btn" id="slideCloseBtn">Đóng (Esc)</button>
       </div>
     </div>
-    <div class="slideshow-stage" id="slideshowStage"></div>
-    <div class="slideshow-caption">
-      <div class="slideshow-year" id="slideshowYear"></div>
-      <h2 id="slideshowTitle"></h2>
-      <p id="slideshowText"></p>
+
+    <div class="cinema-stage" id="slideshowStage"></div>
+
+    <div class="cinema-footer">
+      <div class="cinema-year" id="slideshowYear"></div>
+      <h2 class="cinema-title" id="slideshowTitle"></h2>
+      <p class="cinema-text" id="slideshowText"></p>
+      <div class="cinema-progress-track">
+        <div class="cinema-progress-fill" id="slideshowProgress"></div>
+      </div>
     </div>
   </div>
 
