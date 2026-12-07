@@ -109,53 +109,52 @@ CHAPTERS = [
 COVER_DATA = {
     "image": "photos/cover.jpg",
     "title": "10 YEARS · 80 PLACES",
-    "subtitle": "2016 – 2026 · Hành Trình Kỷ Niệm Mười Năm",
+    "subtitle": "24/12/2016 – 24/12/2026 · Kỷ Niệm 10 Năm Ngày Cưới",
     "promptVi": (
-        "Thiết kế ảnh bìa photobook kỷ niệm 10 năm du lịch vòng quanh thế giới của cặp đôi (2016–2026). "
-        "Bố cục tối giản sang trọng phong cách tạp chí Kinfolk: ảnh trung tâm là cặp đôi giữ nguyên gương mặt "
-        "từ ảnh tham chiếu đứng quay lưng ba phần tư, nắm tay nhau nhìn ra đường chân trời biển núi lúc hoàng hôn vàng ấm; "
-        "xung quanh viền bố cục lưới tinh tế ghép mờ các khung ảnh film polaroid nhỏ ghi dấu nhiều địa danh biểu tượng "
-        "(Hội An, Kyoto, Paris, Santorini, Cappadocia, Iceland). Tiêu đề typography serif thanh lịch phía trên: "
-        '"10 YEARS · 80 PLACES" và dòng phụ nhỏ "2016 – 2026". Chất liệu giấy mỹ thuật màu kem ấm, sắc nâu trầm tinh tế, '
-        "màu ảnh film Kodak Portra 400 chân thực, hạt mịn nhẹ, không hiệu ứng AI giả. Tỷ lệ 4:5."
+        "Ảnh bìa tập ảnh điện ảnh kỷ niệm 10 năm ngày cưới (24/12/2016 – 24/12/2026) qua 80 địa điểm vòng quanh thế giới. "
+        "Bố cục tạp chí nghệ thuật Kinfolk tối giản trên khung dọc 2:3: cặp đôi Việt Nam giữ nguyên gương mặt và kiểu tóc từ ảnh tham chiếu, "
+        "chú rể mặc suit đen cổ điển phối sơ mi trắng mở 1–2 cúc cổ không cà vạt, cô dâu mặc váy cưới đỏ hoặc trắng tinh khôi thanh lịch, "
+        "ôm nhau dịu dàng nhìn về ống kính trong ánh chiều điện ảnh trong trẻo, làn da sáng mịn tự nhiên hồng hào không ám nâu hay sạm da. "
+        "Quay bằng máy điện ảnh ARRI Alexa Mini LF ống kính 35mm f/1.8, màu sắc trong sáng tinh tế, hạt mịn nhẹ, không hiệu ứng AI giả. Tỷ lệ khung hình 2:3."
     ),
     "promptEn": (
-        "Editorial travel photobook cover celebrating a couple's 10th anniversary journey across 80 destinations (2016–2026). "
-        "Minimalist Kinfolk magazine layout on warm cream textured fine-art paper: central candid photograph of the couple "
-        "(preserving exact facial identities from reference photo) standing three-quarters from behind, holding hands gazing "
-        "toward a golden sunset horizon over sea and mountains, subtly bordered by soft-toned small polaroid film snapshots "
-        "from iconic places (Hoi An, Kyoto, Paris, Santorini, Cappadocia, Iceland). Refined serif typography at top reading "
-        '"10 YEARS · 80 PLACES" and smaller subtitle "2016 – 2026" in deep espresso ink. Shot on Leica 35mm, Kodak Portra 400 '
-        "film emulation, fine organic grain, ultra-realistic, no plastic skin, no AI artifacts --ar 4:5"
+        "Cinematic editorial photobook cover celebrating a couple's 10th wedding anniversary (24/12/2016 – 24/12/2026) across 80 world destinations. "
+        "Minimalist Kinfolk 2:3 vertical portrait layout: Vietnamese couple preserving exact facial features and hair from reference photos, "
+        "groom in a tailored black suit with crisp white dress shirt unbuttoned 1-2 buttons at collar and no tie, bride in an elegant flowing bridal gown, "
+        "embracing gently in clean luminous golden cinema light, bright fair natural Asian skin tone with subtle front fill light, zero muddy orange cast, zero dull or tanned skin. "
+        "Shot on ARRI Alexa Mini LF 35mm f/1.8 cinema lens, crisp true-to-life highlights, natural skin texture, no plastic AI look --ar 2:3"
     ),
 }
 
 
 def build_prompt_vi(item: dict, chapter: dict) -> str:
+    wedding_tag = " [ẢNH CƯỚI KỶ NIỆM 10 NĂM]" if item.get("isWeddingShot") else ""
     return (
-        f"Ảnh chụp đời thực cặp đôi Việt Nam, giữ nguyên gương mặt và đặc điểm nhận diện từ ảnh tham chiếu, "
+        f"Ảnh chụp điện ảnh đời thực cặp đôi Việt Nam{wedding_tag}, giữ nguyên gương mặt, đường nét và kiểu tóc từ ảnh tham chiếu, "
         f"{chapter['stageVi']}. Đang du lịch tại {item['name']} ({item['country']}), hậu cảnh nổi bật với "
         f"{item['landmarkVi']}, không gian có chiều sâu tự nhiên, ít người qua lại để nổi bật hai nhân vật. "
-        f"Trang phục: {item['outfitVi']}, tông màu hài hòa với khung cảnh. "
-        f"Hành động tự nhiên: {item['actionVi']}, biểu cảm chân thật, không tạo dáng gượng gạo. "
-        f"Ánh sáng & thời điểm: {item['lightingVi']}, ánh sáng tự nhiên mềm mại tạo khối nhẹ trên khuôn mặt. "
-        f"Góc máy {item['cameraVi']}, chụp bằng máy ảnh film Leica 35mm, màu ảnh film Kodak Portra 400 ấm áp, "
-        f"hạt film mịn tự nhiên, kết cấu da và vải chân thực, ánh sáng điện ảnh, không hiệu ứng AI giả, không làm mịn da quá mức. "
-        f"Tỷ lệ khung hình 4:5."
+        f"Trang phục: {item['outfitVi']}, tông màu hài hòa và tinh tế với khung cảnh. "
+        f"Hành động tự nhiên: {item['actionVi']}, biểu cảm chân thật rạng rỡ, không tạo dáng gượng gạo. "
+        f"Ánh sáng & thời điểm: {item['lightingVi']}, kết hợp ánh sáng bù mặt dịu nhẹ giúp gương mặt hai người luôn sáng rõ, "
+        f"làn da trắng sáng hồng hào tự nhiên, tuyệt đối không bị tối sạm hay ám vàng nâu. "
+        f"Góc máy {item['cameraVi']}, quay chụp bằng hệ máy điện ảnh ARRI Alexa 35mm Cinema Lens, màu sắc điện ảnh trong trẻo, "
+        f"độ chi tiết da và vải chân thực, ánh sáng mềm mại, không hiệu ứng AI giả, không làm mịn nhựa quá mức. "
+        f"Tỷ lệ khung hình 3:2."
     )
 
 
 def build_prompt_en(item: dict, chapter: dict) -> str:
+    wedding_note = "10th wedding anniversary bridal travel portrait, " if item.get("isWeddingShot") else ""
     return (
-        f"Authentic candid travel photograph of a Vietnamese couple, preserving exact facial identities and likeness from the reference photos, "
-        f"{chapter['stageEn']}. Visiting {item['nameEn']}, {item['countryEn']}, with {item['landmarkEn']} clearly visible in the background, "
-        f"natural spatial depth, quiet uncrowded atmosphere keeping focus on the couple. "
+        f"Luminous cinematic travel photograph ({wedding_note}24/12/2016 – 24/12/2026) of a Vietnamese couple, preserving exact facial identities, "
+        f"features, and hairstyles from reference photos, {chapter['stageEn']}. Visiting {item['nameEn']}, {item['countryEn']}, with {item['landmarkEn']} "
+        f"clearly visible in the background, natural spatial depth, quiet uncrowded atmosphere keeping focus on the couple. "
         f"Wearing {item['outfitEn']}, color palette harmonized naturally with the scenery. "
         f"Natural pose and interaction: {item['actionEn']}, genuine relaxed emotion without stiff posing. "
-        f"Lighting: {item['lightingEn']}, soft natural dimensional light on their faces. "
-        f"Camera & film stock: {item['cameraEn']}, shot on Leica 35mm rangefinder camera with Kodak Portra 400 film emulation, "
-        f"subtle organic film grain, true-to-life skin texture and natural fabric details, cinematic realism, no artificial smoothing, "
-        f"no AI-plastic look --ar 4:5"
+        f"Lighting: {item['lightingEn']}, balanced with clean soft front-fill lighting so both faces are bright, clear, and luminous with fair natural Asian skin tones, "
+        f"zero dark shadows on faces, zero muddy orange/brown cast, zero dull or tanned skin. "
+        f"Camera & cinema grade: {item['cameraEn']}, shot on ARRI Alexa Mini LF 35mm prime cinema lens, crisp clean highlights, natural skin texture and fabric details, "
+        f"modern clean cinematic color grading, no artificial smoothing, no AI-plastic look --ar 3:2"
     )
 
 
@@ -174,6 +173,12 @@ def validate_all(destinations: list[dict], chapter_map: dict[int, dict]) -> None
     for year_idx in range(1, 11):
         count = sum(1 for d in destinations if d["yearIndex"] == year_idx)
         assert count == 8, f"Năm {year_idx} phải có 8 địa điểm, hiện có {count}"
+        wedding_in_year = sum(1 for d in destinations if d["yearIndex"] == year_idx and d.get("isWeddingShot"))
+        assert wedding_in_year == 2, f"Năm {year_idx} phải có đúng 2 cảnh ảnh cưới, hiện có {wedding_in_year}"
+
+    wedding_items = [d for d in destinations if d.get("isWeddingShot")]
+    assert len(wedding_items) == 20, f"Phải có đúng 20 cảnh ảnh cưới, hiện có {len(wedding_items)}"
+    assert len({d["outfitVi"] for d in wedding_items}) == 20, "Trang phục ảnh cưới không được trùng lặp"
 
     valid_moods = {
         "warm-sunset",
@@ -195,9 +200,9 @@ def validate_all(destinations: list[dict], chapter_map: dict[int, dict]) -> None
 def write_markdown_book(path: Path, data: dict) -> None:
     chapter_map = {c["yearIndex"]: c for c in data["chapters"]}
     lines = [
-        "# Bộ 80 Prompt Ảnh Kỷ Niệm 10 Năm · 80 Địa Điểm Vòng Quanh Thế Giới (2016–2026)",
+        "# Bộ 80 Prompt Ảnh Kỷ Niệm 10 Năm Ngày Cưới (24/12/2016 – 24/12/2026) · 80 Địa Điểm",
         "",
-        "> Chủ đề: **Cặp đôi** · Phong cách: **Leica 35mm / Kodak Portra 400 Film Editorial** · Tỷ lệ khuyến nghị: **4:5**",
+        "> Chủ đề: **Kỷ niệm 10 năm ngày cưới (24/12/2016 – 24/12/2026)** · Gồm **20 cảnh ảnh cưới độc bản** (chú rể suit hở 1–2 cúc cổ sơ mi không cà vạt, cô dâu váy cưới không trùng kiểu dáng) + **60 cảnh du lịch đời thường** · Phong cách: **Bản Điện Ảnh Sáng Da Tự Nhiên (ARRI Alexa 35mm, ánh sáng bù mặt trong trẻo, không ám nâu/sạm da)** · Tỷ lệ ảnh địa điểm: **3:2** (Bìa: **2:3**).",
         "",
         "## Hướng dẫn giữ đồng bộ gương mặt xuyên suốt cả 80 ảnh",
         "",
@@ -224,14 +229,15 @@ def write_markdown_book(path: Path, data: dict) -> None:
         "",
         "## Bảng Mục Lục Nhanh 80 Địa Điểm",
         "",
-        "| STT | Năm | Địa điểm | Quốc gia | File ảnh |",
-        "|---:|---|---|---|---|",
+        "| STT | Năm | Địa điểm | Quốc gia | Chủ đề | File ảnh |",
+        "|---:|---|---|---|---|---|",
     ]
 
     for item in data["destinations"]:
         ch = chapter_map[item["yearIndex"]]
+        tag = "Ảnh cưới" if item.get("isWeddingShot") else "Du lịch"
         lines.append(
-            f"| #{item['id']:02d} | {ch['yearLabel']} | {item['name']} | {item['country']} | `{item['photoPath']}` |"
+            f"| #{item['id']:02d} | {ch['yearLabel']} | {item['name']} | {item['country']} | {tag} | `{item['photoPath']}` |"
         )
 
     lines.append("")
@@ -249,10 +255,12 @@ def write_markdown_book(path: Path, data: dict) -> None:
                 ]
             )
 
+        wedding_badge = " · **[Ảnh cưới]**" if item.get("isWeddingShot") else ""
         lines.extend(
             [
-                f"### #{item['id']:02d}. {item['name']}, {item['country']}",
+                f"### #{item['id']:02d}. {item['name']}, {item['country']}{wedding_badge}",
                 f"- **File ảnh:** `{item['photoPath']}` · **Tọa độ:** `{item['lat']}, {item['lng']}`",
+                f"- **Trang phục:** {item['outfitVi']}",
                 f"- **Ghi chú kỷ niệm:** {item['captionVi']}",
                 "",
                 "**Prompt Tiếng Việt:**",
@@ -280,6 +288,7 @@ def main() -> None:
     for raw in raw_items:
         ch = chapter_map[raw["yearIndex"]]
         item = dict(raw)
+        item["isWeddingShot"] = bool(raw.get("isWeddingShot", False))
         item["yearLabel"] = ch["yearLabel"]
         item["chapterTitle"] = ch["title"]
         item["photoPath"] = f"photos/{item['slug']}.jpg"
@@ -291,12 +300,13 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "title": "10 Years · 80 Places (2016–2026)",
-            "defaultCoupleTitle": "Hành Trình Của Hai Đứa",
-            "defaultSubtitle": "Mười năm đi qua tám mươi miền đất — từ những chuyến xe tuổi đôi mươi đến dưới bầu trời cực quang.",
-            "years": "2016 – 2026",
+            "title": "10 Years · 80 Places (24/12/2016 – 24/12/2026)",
+            "defaultCoupleTitle": "Kỷ Niệm 10 Năm Ngày Cưới",
+            "defaultSubtitle": "24/12/2016 – 24/12/2026 · Mười năm đi qua tám mươi miền đất — từ bộ lễ phục cưới tuổi trẻ đến dưới bầu trời cực quang.",
+            "years": "24/12/2016 – 24/12/2026",
             "totalPlaces": len(enriched),
-            "filmStock": "Leica 35mm · Kodak Portra 400",
+            "weddingShots": sum(1 for d in enriched if d["isWeddingShot"]),
+            "filmStock": "Bản Điện Ảnh Sáng Da · ARRI Alexa 35mm",
         },
         "chapters": CHAPTERS,
         "cover": COVER_DATA,
