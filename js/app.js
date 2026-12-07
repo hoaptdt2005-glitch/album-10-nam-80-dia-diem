@@ -766,8 +766,7 @@
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
       return;
     }
-    const nextHash =
-      idOrCover === "cover" ? "#cover" : "#no-" + String(idOrCover).padStart(2, "0");
+    const nextHash = idOrCover === "cover" ? "#cover" : "#diem-" + String(idOrCover);
     window.history.replaceState(null, "", nextHash);
   }
 
@@ -1061,9 +1060,14 @@
       openDetailModal("cover", true);
       return;
     }
-    const m = h.match(/^#no-0?([1-9]|[1-7][0-9]|80)$/);
+    const m = h.match(/^#(?:diem|no)-0?([1-9]|[1-7][0-9]|80)$/);
     if (m) {
-      openDetailModal(Number(m[1]), true);
+      const id = Number(m[1]);
+      const card = dom.albumContainer.querySelector('[data-open-id="' + id + '"]');
+      if (card && typeof card.scrollIntoView === "function") {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      openDetailModal(id, true);
     }
   }
 
@@ -1316,6 +1320,8 @@
         dom.slidePrevBtn.click();
       }
     );
+
+    window.addEventListener("hashchange", openFromUrlHash);
 
     // Phím tắt điều hướng
     document.addEventListener("keydown", function (ev) {
