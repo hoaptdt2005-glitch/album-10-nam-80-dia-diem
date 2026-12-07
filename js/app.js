@@ -305,25 +305,7 @@
     const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
     const concurrency = isHttp ? 8 : 4;
 
-    function checkOne(item) {
-      if (state.localPreviews.has(item.id) || state.loadedPhotos.has(item.id)) {
-        return Promise.resolve();
-      }
-
-      if (isHttp && typeof window.fetch === "function") {
-        return fetch(item.photoPath, { method: "HEAD" })
-          .then(function (res) {
-            if (res.ok) {
-              state.loadedPhotos.add(item.id);
-              updateProgressUI();
-              markCardPhotoReady(item.id);
-            }
-          })
-          .catch(function () {
-            /* Bỏ qua lỗi mạng đơn lẻ, fallback bằng img.onload khi cuộn tới */
-          });
-      }
-
+    function fallbackImageProbe(item) {
       return new Promise(function (resolve) {
         const probe = new Image();
         probe.onload = function () {
@@ -337,6 +319,30 @@
         };
         probe.src = item.photoPath;
       });
+    }
+
+    function checkOne(item) {
+      if (state.localPreviews.has(item.id) || state.loadedPhotos.has(item.id)) {
+        return Promise.resolve();
+      }
+
+      if (isHttp && typeof window.fetch === "function") {
+        return fetch(item.photoPath, { method: "HEAD" })
+          .then(function (res) {
+            if (res.ok) {
+              state.loadedPhotos.add(item.id);
+              updateProgressUI();
+              markCardPhotoReady(item.id);
+              return;
+            }
+            return fallbackImageProbe(item);
+          })
+          .catch(function () {
+            return fallbackImageProbe(item);
+          });
+      }
+
+      return fallbackImageProbe(item);
     }
 
     function worker() {
@@ -776,6 +782,8 @@
   function renderDetailModalContent() {
     const target = state.activeModalId;
     if (target === null) return;
+
+    dom.modalPhotoFrame.classList.toggle("is-portrait", target === "cover");
 
     if (target === "cover") {
       const coverSrc = state.coverPreviewUrl || DATA.cover.image;

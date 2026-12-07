@@ -409,7 +409,7 @@ select {
 
 .cover-frame {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: var(--surface-muted);
 }
@@ -704,7 +704,7 @@ select {
 
 .plate-frame {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 2;
   background: var(--surface);
   border: 1px solid var(--hairline);
   padding: 10px;
@@ -1005,8 +1005,8 @@ select {
 }
 
 .map-hover-thumb {
-  width: 42px;
-  height: 56px;
+  width: 66px;
+  height: 44px;
   object-fit: cover;
   border: 1px solid var(--hairline);
   flex-shrink: 0;
@@ -1087,17 +1087,23 @@ select {
 
 .exhibit-layout {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1.25fr 0.85fr;
   gap: 34px;
   align-items: start;
 }
 
 .exhibit-frame {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 2;
   background: var(--surface-muted);
   border: 1px solid var(--hairline);
   padding: 10px;
   overflow: hidden;
+}
+
+.exhibit-frame.is-portrait {
+  aspect-ratio: 2 / 3;
+  max-width: 440px;
+  margin-inline: auto;
 }
 
 .exhibit-frame img {
@@ -1321,11 +1327,18 @@ select {
   padding: 18px 0;
 }
 
-.cinema-stage img,
+.cinema-stage img {
+  width: auto;
+  height: auto;
+  max-width: min(1040px, 92vw);
+  max-height: 68vh;
+  object-fit: contain;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+}
+
 .cinema-stage .reserved-plate {
-  width: min(440px, 84vw);
-  height: min(586px, 64vh);
-  object-fit: cover;
+  width: min(690px, 90vw);
+  height: min(460px, 64vh);
   box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
 }
 
