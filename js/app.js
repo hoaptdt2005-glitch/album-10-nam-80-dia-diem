@@ -6,14 +6,16 @@
     return;
   }
 
-  const STORAGE_SETTINGS_KEY = "album_10_80_settings_v3";
+  const STORAGE_SETTINGS_KEY = "album_10_80_settings_v4";
   const STORAGE_FAV_KEY = "album_10_80_favs_v1";
+  const PHOTO_CACHE_VER = "20261207c";
   const ROMAN_CHAPTERS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
   const DEFAULT_SETTINGS = {
     coupleTitle: DATA.meta.defaultCoupleTitle,
     coupleSubtitle: DATA.meta.defaultSubtitle,
     theme: "light",
+    cinemaBright: true,
   };
 
   const state = {
@@ -22,6 +24,7 @@
     continentFilter: "all",
     onlyWithPhotos: false,
     onlyFavorites: false,
+    onlyWedding: false,
     search: "",
     settings: loadSettings(),
     favorites: loadFavoriteSet(),
@@ -29,7 +32,7 @@
     localPreviews: new Map(), // id -> ObjectURL
     coverPreviewUrl: null,
     activeModalId: null, // number (1..80) | "cover" | null
-    slideshowMode: "photos", // "photos" | "favorites" | "all"
+    slideshowMode: "photos", // "photos" | "wedding" | "favorites" | "all"
     slideshowList: [],
     slideshowIndex: 0,
     slideshowPlaying: true,
@@ -59,6 +62,7 @@
     viewMap: document.getElementById("viewMap"),
     chapterStrip: document.getElementById("chapterStrip"),
     continentStrip: document.getElementById("continentStrip"),
+    weddingToggle: document.getElementById("weddingToggle"),
     favoritesToggle: document.getElementById("favoritesToggle"),
     onlyPhotosToggle: document.getElementById("onlyPhotosToggle"),
     searchInput: document.getElementById("searchInput"),
@@ -90,6 +94,7 @@
     settingsForm: document.getElementById("settingsForm"),
     inputCoupleTitle: document.getElementById("inputCoupleTitle"),
     inputCoupleSubtitle: document.getElementById("inputCoupleSubtitle"),
+    inputCinemaBright: document.getElementById("inputCinemaBright"),
     btnResetSettings: document.getElementById("btnResetSettings"),
     slideshowOverlay: document.getElementById("slideshowOverlay"),
     slideshowBackdrop: document.getElementById("slideshowBackdrop"),
@@ -109,16 +114,28 @@
 
   function loadSettings() {
     try {
-      const raw =
-        localStorage.getItem(STORAGE_SETTINGS_KEY) ||
+      const rawV4 = localStorage.getItem(STORAGE_SETTINGS_KEY);
+      if (rawV4) {
+        const p4 = JSON.parse(rawV4);
+        return {
+          coupleTitle: p4.coupleTitle || DEFAULT_SETTINGS.coupleTitle,
+          coupleSubtitle: p4.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle,
+          theme: p4.theme === "dark" ? "dark" : "light",
+          cinemaBright: p4.cinemaBright !== false,
+        };
+      }
+      const rawLegacy =
+        localStorage.getItem("album_10_80_settings_v3") ||
         localStorage.getItem("album_10_80_settings_v2") ||
         localStorage.getItem("album_10_80_settings_v1");
-      if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
-      const parsed = JSON.parse(raw);
+      if (!rawLegacy) return Object.assign({}, DEFAULT_SETTINGS);
+      const parsed = JSON.parse(rawLegacy);
+      const isOldDefaultTitle = !parsed.coupleTitle || parsed.coupleTitle === "Hành Trình Của Hai Đứa";
       return {
-        coupleTitle: parsed.coupleTitle || DEFAULT_SETTINGS.coupleTitle,
-        coupleSubtitle: parsed.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle,
+        coupleTitle: isOldDefaultTitle ? DEFAULT_SETTINGS.coupleTitle : parsed.coupleTitle,
+        coupleSubtitle: isOldDefaultTitle ? DEFAULT_SETTINGS.coupleSubtitle : (parsed.coupleSubtitle || DEFAULT_SETTINGS.coupleSubtitle),
         theme: parsed.theme === "dark" ? "dark" : "light",
+        cinemaBright: true,
       };
     } catch (_) {
       return Object.assign({}, DEFAULT_SETTINGS);
@@ -209,7 +226,7 @@
     if (state.localPreviews.has(item.id)) {
       return state.localPreviews.get(item.id);
     }
-    return item.photoPath;
+    return item.photoPath + "?v=" + PHOTO_CACHE_VER;
   }
 
   function getFilteredDestinations() {
@@ -227,6 +244,9 @@
       if (state.onlyFavorites && !state.favorites.has(item.id)) {
         return false;
       }
+      if (state.onlyWedding && !item.isWeddingShot) {
+        return false;
+      }
       if (!keyword) return true;
       const haystack = [
         "#" + String(item.id).padStart(2, "0"),
@@ -235,9 +255,11 @@
         item.nameEn,
         item.country,
         item.countryEn,
+        item.outfitVi,
         item.landmarkVi,
         item.captionVi,
         item.yearLabel,
+        item.isWeddingShot ? "ảnh cưới wedding" : "",
       ]
         .join(" ")
         .toLowerCase();
@@ -369,11 +391,15 @@
 
     const theme = state.settings.theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute(
+      "data-cinema-bright",
+      state.settings.cinemaBright === false ? "off" : "on"
+    );
     dom.btnThemeToggle.textContent = theme === "dark" ? "Giao diện sáng" : "Giao diện tối";
   }
 
   function renderCover() {
-    const src = state.coverPreviewUrl || DATA.cover.image;
+    const src = state.coverPreviewUrl || (DATA.cover.image + "?v=" + PHOTO_CACHE_VER);
     dom.coverImg.classList.remove("is-loaded");
     dom.coverPlaceholder.classList.remove("is-hidden");
     dom.coverImg.onload = function () {
@@ -495,7 +521,9 @@
             "  </div>" +
             '  <div class="plate-meta">' +
             '    <div class="plate-index-line">' +
-            "      <span>NO. " + num + " · " + escapeHtml(item.country.toUpperCase()) + "</span>" +
+            "      <span>NO. " + num + " · " + escapeHtml(item.country.toUpperCase()) +
+            (item.isWeddingShot ? '<span class="wedding-pill">✦ Ảnh cưới</span>' : "") +
+            "</span>" +
             (ready ? '<span class="plate-status-dot">● Đã lên khung</span>' : "") +
             "    </div>" +
             '    <h3 class="plate-title">' + escapeHtml(item.name) + "</h3>" +
@@ -794,7 +822,7 @@
     dom.modalPhotoFrame.classList.toggle("is-portrait", target === "cover");
 
     if (target === "cover") {
-      const coverSrc = state.coverPreviewUrl || DATA.cover.image;
+      const coverSrc = state.coverPreviewUrl || (DATA.cover.image + "?v=" + PHOTO_CACHE_VER);
       dom.modalPhotoFrame.innerHTML =
         '<img id="modalDynamicImg" src="' +
         escapeHtml(coverSrc) +
@@ -851,7 +879,12 @@
       dom.modalDownloadBtn.classList.remove("is-hidden");
     };
 
-    dom.modalBadge.textContent = "NO. " + String(item.id).padStart(2, "0") + " · " + item.yearLabel;
+    dom.modalBadge.innerHTML =
+      "NO. " +
+      String(item.id).padStart(2, "0") +
+      " · " +
+      escapeHtml(item.yearLabel) +
+      (item.isWeddingShot ? '<span class="wedding-pill">✦ Ảnh cưới</span>' : "");
     dom.modalCoords.textContent = item.lat.toFixed(4) + "°, " + item.lng.toFixed(4) + "°";
     dom.modalTitle.textContent = item.name;
     dom.modalCountry.textContent = item.country + " — " + item.nameEn;
@@ -942,13 +975,19 @@
   }
 
   function buildSlideshowList() {
+    if (state.slideshowMode === "wedding") {
+      const weddingItems = DATA.destinations.filter(function (d) {
+        return d.isWeddingShot;
+      });
+      if (weddingItems.length > 0) return weddingItems;
+    }
     if (state.slideshowMode === "favorites") {
       const favItems = DATA.destinations.filter(function (d) {
         return state.favorites.has(d.id);
       });
       if (favItems.length > 0) return favItems;
     }
-    if (state.slideshowMode === "photos" || state.slideshowMode === "favorites") {
+    if (state.slideshowMode === "photos" || state.slideshowMode === "favorites" || state.slideshowMode === "wedding") {
       const readyItems = DATA.destinations.filter(function (d) {
         return hasReadyPhoto(d.id);
       });
@@ -1006,7 +1045,9 @@
     const total = state.slideshowList.length;
     const num = String(item.id).padStart(2, "0");
 
-    if (state.slideshowMode === "favorites") {
+    if (state.slideshowMode === "wedding") {
+      dom.slideModeBtn.textContent = "Chế độ: Ảnh cưới (" + total + ")";
+    } else if (state.slideshowMode === "favorites") {
       dom.slideModeBtn.textContent = "Chế độ: Yêu thích (" + total + ")";
     } else if (state.slideshowMode === "photos") {
       dom.slideModeBtn.textContent = "Chế độ: Chỉ ảnh đã có (" + total + ")";
@@ -1043,6 +1084,9 @@
     state.lastFocusedElement = document.activeElement;
     dom.inputCoupleTitle.value = state.settings.coupleTitle;
     dom.inputCoupleSubtitle.value = state.settings.coupleSubtitle;
+    if (dom.inputCinemaBright) {
+      dom.inputCinemaBright.checked = state.settings.cinemaBright !== false;
+    }
     dom.settingsModal.classList.remove("is-hidden");
     if (dom.settingsCloseBtn) {
       window.requestAnimationFrame(function () {
@@ -1163,6 +1207,13 @@
       renderActiveView();
     });
 
+    dom.weddingToggle.addEventListener("click", function () {
+      state.onlyWedding = !state.onlyWedding;
+      dom.weddingToggle.classList.toggle("is-active", state.onlyWedding);
+      dom.weddingToggle.setAttribute("aria-pressed", String(state.onlyWedding));
+      renderActiveView();
+    });
+
     dom.favoritesToggle.addEventListener("click", function () {
       state.onlyFavorites = !state.onlyFavorites;
       dom.favoritesToggle.classList.toggle("is-active", state.onlyFavorites);
@@ -1274,6 +1325,9 @@
       ev.preventDefault();
       state.settings.coupleTitle = dom.inputCoupleTitle.value.trim() || DEFAULT_SETTINGS.coupleTitle;
       state.settings.coupleSubtitle = dom.inputCoupleSubtitle.value.trim() || DEFAULT_SETTINGS.coupleSubtitle;
+      if (dom.inputCinemaBright) {
+        state.settings.cinemaBright = dom.inputCinemaBright.checked;
+      }
       saveSettings();
       applySettingsToUI();
       closeSettingsModal();
@@ -1293,6 +1347,8 @@
     dom.slideModeBtn.addEventListener("click", function () {
       const hasFavs = state.favorites.size > 0;
       if (state.slideshowMode === "photos") {
+        state.slideshowMode = "wedding";
+      } else if (state.slideshowMode === "wedding") {
         state.slideshowMode = hasFavs ? "favorites" : "all";
       } else if (state.slideshowMode === "favorites") {
         state.slideshowMode = "all";

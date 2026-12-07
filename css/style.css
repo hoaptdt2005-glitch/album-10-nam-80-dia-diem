@@ -595,6 +595,12 @@ select {
   color: #fff;
 }
 
+.chip-toggle-wedding.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .filter-right {
   display: flex;
   align-items: center;
@@ -927,11 +933,37 @@ select {
   color: var(--accent);
 }
 
+[data-cinema-bright="on"] .plate-img,
+[data-cinema-bright="on"] .cover-real-img,
+[data-cinema-bright="on"] .exhibit-frame img,
+[data-cinema-bright="on"] .cinema-stage img {
+  filter: brightness(1.06) contrast(1.02) saturate(1.02);
+}
+
 .plate-status-dot {
   font-size: 10px;
   color: var(--sage);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.wedding-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-left: 8px;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
 }
 
 .plate-title {
