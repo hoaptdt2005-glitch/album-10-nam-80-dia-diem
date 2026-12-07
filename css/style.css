@@ -1277,10 +1277,9 @@ select {
 }
 
 .cinema-top,
-.cinema-stage,
 .cinema-footer {
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 .cinema-top {
@@ -1319,11 +1318,14 @@ select {
 }
 
 .cinema-stage {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 0;
+  overflow: hidden;
   padding: 18px 0;
 }
 
@@ -1331,7 +1333,7 @@ select {
   width: auto;
   height: auto;
   max-width: min(1040px, 92vw);
-  max-height: 68vh;
+  max-height: 100%;
   object-fit: contain;
   box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
 }
