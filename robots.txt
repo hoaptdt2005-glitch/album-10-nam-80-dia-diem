@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/sitemap.xml
