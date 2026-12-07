@@ -1,0 +1,84 @@
+QUY TẮC ĐẶT TÊN ẢNH TRONG THƯ MỤC photos/
+================================================
+Ảnh bìa album: photos/cover.jpg
+
+#01 | Năm 1 (2016–2017) | Phố cổ Hội An, Việt Nam -> photos/01-hoi-an.jpg
+#02 | Năm 1 (2016–2017) | Đà Lạt sương mù, Việt Nam -> photos/02-da-lat.jpg
+#03 | Năm 1 (2016–2017) | Vịnh Hạ Long, Việt Nam -> photos/03-ha-long.jpg
+#04 | Năm 1 (2016–2017) | Ruộng bậc thang Sa Pa, Việt Nam -> photos/04-sapa.jpg
+#05 | Năm 1 (2016–2017) | Hoàng hôn Phú Quốc, Việt Nam -> photos/05-phu-quoc.jpg
+#06 | Năm 1 (2016–2017) | Tràng An Ninh Bình, Việt Nam -> photos/06-ninh-binh.jpg
+#07 | Năm 1 (2016–2017) | Cố đô Luang Prabang, Lào -> photos/07-luang-prabang.jpg
+#08 | Năm 1 (2016–2017) | Quần thể Angkor Wat, Campuchia -> photos/08-angkor-wat.jpg
+#09 | Năm 2 (2017–2018) | Chùa Wat Arun Bangkok, Thái Lan -> photos/09-bangkok.jpg
+#10 | Năm 2 (2017–2018) | Lễ hội đèn trời Chiang Mai, Thái Lan -> photos/10-chiang-mai.jpg
+#11 | Năm 2 (2017–2018) | Vịnh Maya Đảo Phi Phi, Thái Lan -> photos/11-phi-phi.jpg
+#12 | Năm 2 (2017–2018) | Gardens by the Bay, Singapore -> photos/12-singapore.jpg
+#13 | Năm 2 (2017–2018) | Phố cổ George Town Penang, Malaysia -> photos/13-penang.jpg
+#14 | Năm 2 (2017–2018) | Ruộng bậc thang Tegallalang Bali, Indonesia -> photos/14-bali-ubud.jpg
+#15 | Năm 2 (2017–2018) | Vách đá Kelingking Nusa Penida, Indonesia -> photos/15-nusa-penida.jpg
+#16 | Năm 2 (2017–2018) | Đầm phá El Nido Palawan, Philippines -> photos/16-el-nido.jpg
+#17 | Năm 3 (2018–2019) | Phố cổ Gion & Chùa Yasaka Kyoto, Nhật Bản -> photos/17-kyoto.jpg
+#18 | Năm 3 (2018–2019) | Hồ Kawaguchiko & Núi Phú Sĩ, Nhật Bản -> photos/18-mount-fuji.jpg
+#19 | Năm 3 (2018–2019) | Ngã tư Shibuya Tokyo, Nhật Bản -> photos/19-tokyo-shibuya.jpg
+#20 | Năm 3 (2018–2019) | Làng cổ tuyết Shirakawa-go, Nhật Bản -> photos/20-shirakawa-go.jpg
+#21 | Năm 3 (2018–2019) | Làng cổ Bukchon Hanok Seoul, Hàn Quốc -> photos/21-seoul-bukchon.jpg
+#22 | Năm 3 (2018–2019) | Đỉnh Seongsan Ilchulbong Jeju, Hàn Quốc -> photos/22-jeju.jpg
+#23 | Năm 3 (2018–2019) | Làng văn hóa Gamcheon Busan, Hàn Quốc -> photos/23-busan-gamcheon.jpg
+#24 | Năm 3 (2018–2019) | Phố cổ đèn lồng Cửu Phần, Đài Loan -> photos/24-jiufen.jpg
+#25 | Năm 4 (2019–2020) | Cổ trấn Lệ Giang, Trung Quốc -> photos/25-lijiang.jpg
+#26 | Năm 4 (2019–2020) | Núi đá Trương Gia Giới, Trung Quốc -> photos/26-zhangjiajie.jpg
+#27 | Năm 4 (2019–2020) | Sông Ly Quế Lâm, Trung Quốc -> photos/27-guilin.jpg
+#28 | Năm 4 (2019–2020) | Bến Thượng Hải, Trung Quốc -> photos/28-shanghai-bund.jpg
+#29 | Năm 4 (2019–2020) | Đỉnh Victoria Peak, Hồng Kông -> photos/29-hong-kong-peak.jpg
+#30 | Năm 4 (2019–2020) | Đền Taj Mahal Agra, Ấn Độ -> photos/30-taj-mahal.jpg
+#31 | Năm 4 (2019–2020) | Cung điện Gió Hawa Mahal Jaipur, Ấn Độ -> photos/31-jaipur.jpg
+#32 | Năm 4 (2019–2020) | Biệt thự trên biển Maldives, Maldives -> photos/32-maldives.jpg
+#33 | Năm 5 (2020–2021) | Bờ sông Seine & Tháp Eiffel Paris, Pháp -> photos/33-paris-eiffel.jpg
+#34 | Năm 5 (2020–2021) | Làng cổ Colmar Alsace, Pháp -> photos/34-colmar.jpg
+#35 | Năm 5 (2020–2021) | Cánh đồng oải hương Valensole Provence, Pháp -> photos/35-provence.jpg
+#36 | Năm 5 (2020–2021) | Cầu Tháp London & sông Thames, Anh -> photos/36-london.jpg
+#37 | Năm 5 (2020–2021) | Phố cổ Edinburgh Scotland, Anh -> photos/37-edinburgh.jpg
+#38 | Năm 5 (2020–2021) | Kênh đào Amsterdam, Hà Lan -> photos/38-amsterdam.jpg
+#39 | Năm 5 (2020–2021) | Thị trấn trung cổ Bruges, Bỉ -> photos/39-bruges.jpg
+#40 | Năm 5 (2020–2021) | Thung lũng thác Lauterbrunnen, Thụy Sĩ -> photos/40-lauterbrunnen.jpg
+#41 | Năm 6 (2021–2022) | Kênh lớn Grand Canal Venice, Ý -> photos/41-venice.jpg
+#42 | Năm 6 (2021–2022) | Đấu trường La Mã Colosseum Rome, Ý -> photos/42-rome.jpg
+#43 | Năm 6 (2021–2022) | Bờ biển vách đá Positano Amalfi, Ý -> photos/43-positano.jpg
+#44 | Năm 6 (2021–2022) | Đồi cây bách Val d'Orcia Tuscany, Ý -> photos/44-tuscany.jpg
+#45 | Năm 6 (2021–2022) | Hồ ngọc Lago di Braies Dolomites, Ý -> photos/45-dolomites.jpg
+#46 | Năm 6 (2021–2022) | Làng mái vòm Oia Santorini, Hy Lạp -> photos/46-santorini.jpg
+#47 | Năm 6 (2021–2022) | Vương cung thánh đường Sagrada Família Barcelona, Tây Ban Nha -> photos/47-barcelona.jpg
+#48 | Năm 6 (2021–2022) | Tàu điện vàng phố cổ Alfama Lisbon, Bồ Đào Nha -> photos/48-lisbon.jpg
+#49 | Năm 7 (2022–2023) | Ngôi làng bên hồ Hallstatt, Áo -> photos/49-hallstatt.jpg
+#50 | Năm 7 (2022–2023) | Cầu Charles Prague, Cộng hòa Séc -> photos/50-prague.jpg
+#51 | Năm 7 (2022–2023) | Tòa nhà Quốc hội bên sông Danube Budapest, Hungary -> photos/51-budapest.jpg
+#52 | Năm 7 (2022–2023) | Thành cổ bên biển Dubrovnik, Croatia -> photos/52-dubrovnik.jpg
+#53 | Năm 7 (2022–2023) | Lâu đài cổ tích Neuschwanstein, Đức -> photos/53-neuschwanstein.jpg
+#54 | Năm 7 (2022–2023) | Thung lũng khinh khí cầu Cappadocia, Thổ Nhĩ Kỳ -> photos/54-cappadocia.jpg
+#55 | Năm 7 (2022–2023) | Thành phố đá hồng Petra, Jordan -> photos/55-petra.jpg
+#56 | Năm 7 (2022–2023) | Sa mạc hoàng hôn & Burj Khalifa Dubai, UAE -> photos/56-dubai.jpg
+#57 | Năm 8 (2023–2024) | Cầu Brooklyn & đường chân trời New York, Mỹ -> photos/57-new-york.jpg
+#58 | Năm 8 (2023–2024) | Cầu Cổng Vàng San Francisco, Mỹ -> photos/58-san-francisco.jpg
+#59 | Năm 8 (2023–2024) | Hẻm núi lớn Grand Canyon, Mỹ -> photos/59-grand-canyon.jpg
+#60 | Năm 8 (2023–2024) | Hồ Moraine Công viên Banff, Canada -> photos/60-banff.jpg
+#61 | Năm 8 (2023–2024) | Kim tự tháp Chichen Itza, Mexico -> photos/61-chichen-itza.jpg
+#62 | Năm 8 (2023–2024) | Thành cổ trên mây Machu Picchu, Peru -> photos/62-machu-picchu.jpg
+#63 | Năm 8 (2023–2024) | Cánh đồng muối gương trời Uyuni, Bolivia -> photos/63-salar-de-uyuni.jpg
+#64 | Năm 8 (2023–2024) | Tượng Chúa Cứu Thế & vịnh Rio de Janeiro, Brazil -> photos/64-rio-de-janeiro.jpg
+#65 | Năm 9 (2024–2025) | Dãy núi băng Torres del Paine Patagonia, Chile -> photos/65-patagonia.jpg
+#66 | Năm 9 (2024–2025) | Quần thể Kim Tự Tháp Giza, Ai Cập -> photos/66-giza.jpg
+#67 | Năm 9 (2024–2025) | Thành phố xanh Chefchaouen, Ma-rốc -> photos/67-chefchaouen.jpg
+#68 | Năm 9 (2024–2025) | Thảo nguyên hoàng hôn Serengeti, Tanzania -> photos/68-serengeti.jpg
+#69 | Năm 9 (2024–2025) | Núi Bàn & Mũi Hảo Vọng Cape Town, Nam Phi -> photos/69-cape-town.jpg
+#70 | Năm 9 (2024–2025) | Nhà hát Con Sò & Cầu cảng Sydney, Úc -> photos/70-sydney.jpg
+#71 | Năm 9 (2024–2025) | Hồ Wakatipu & núi tuyết Queenstown, New Zealand -> photos/71-queenstown.jpg
+#72 | Năm 9 (2024–2025) | Đảo ngọc núi lửa Bora Bora, Polynesia thuộc Pháp -> photos/72-bora-bora.jpg
+#73 | Năm 10 (2025–2026) | Phố cổ Gamla Stan Stockholm, Thụy Điển -> photos/73-stockholm.jpg
+#74 | Năm 10 (2025–2026) | Bến cảng sắc màu Nyhavn Copenhagen, Đan Mạch -> photos/74-copenhagen.jpg
+#75 | Năm 10 (2025–2026) | Làng chài đỏ Reine Quần đảo Lofoten, Na Uy -> photos/75-lofoten.jpg
+#76 | Năm 10 (2025–2026) | Vịnh hẹp Geirangerfjord, Na Uy -> photos/76-geirangerfjord.jpg
+#77 | Năm 10 (2025–2026) | Làng tuyết Lapland Rovaniemi, Phần Lan -> photos/77-rovaniemi.jpg
+#78 | Năm 10 (2025–2026) | Thác Múlafossur Quần đảo Faroe, Đan Mạch (Quần đảo Faroe) -> photos/78-faroe-islands.jpg
+#79 | Năm 10 (2025–2026) | Bãi biển cát đen Reynisfjara Vík, Iceland -> photos/79-reynisfjara.jpg
+#80 | Năm 10 (2025–2026) | Đầm băng Cực Quang Jökulsárlón, Iceland -> photos/80-jokulsarlon.jpg

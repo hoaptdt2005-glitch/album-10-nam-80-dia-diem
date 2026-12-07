@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Years · 80 Places (2016–2026) — Album Kỷ Niệm Cặp Đôi</title>
+  <meta name="description" content="Web album kỷ niệm 10 năm cặp đôi (2016–2026) qua 80 địa điểm vòng quanh thế giới, tích hợp kho 80 prompt AI chi tiết song ngữ VI/EN và bản đồ hành trình.">
+  <meta property="og:title" content="10 Years · 80 Places (2016–2026) — Album Kỷ Niệm Cặp Đôi">
+  <meta property="og:description" content="Hành trình 10 năm · 80 địa điểm vòng quanh thế giới kèm bộ 80 prompt AI đồng bộ gương mặt.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">10 YEARS · 80 PLACES · 2016 – 2026</div>
+        <h1 class="hero-title" id="coupleTitle">Hành Trình Của Hai Đứa</h1>
+        <p class="hero-subtitle" id="coupleSubtitle">
+          Mười năm đi qua tám mươi miền đất — từ những chuyến xe tuổi đôi mươi đến dưới bầu trời cực quang.
+        </p>
+
+        <div class="progress-panel">
+          <div class="progress-head">
+            <span id="progressText">0 / 80 ảnh đã lên khung</span>
+            <span id="promptDoneText">0 / 80 prompt đã đánh dấu</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btnGoAlbum">Xem Album</button>
+          <button type="button" class="btn btn-secondary" id="btnGoPrompts">Kho 80 Prompt</button>
+          <button type="button" class="btn btn-secondary" id="btnGoMap">Bản Đồ Thế Giới</button>
+          <button type="button" class="btn btn-outline" id="btnSlideshow">Trình Chiếu</button>
+          <button type="button" class="btn btn-outline" id="btnLocalImport">Thử Ảnh Từ Máy</button>
+          <button type="button" class="btn btn-outline" id="btnExportPrompts">Tải 80 Prompt (.txt)</button>
+          <button type="button" class="btn btn-ghost" id="btnOpenSettings">Tùy Chỉnh Album</button>
+        </div>
+
+        <input type="file" id="batchFileInput" accept="image/*" multiple hidden>
+        <input type="file" id="singleFileInput" accept="image/*" hidden>
+      </div>
+
+      <div class="hero-cover-wrap">
+        <article class="cover-card" id="coverCard">
+          <div class="cover-media" id="coverMedia">
+            <img src="photos/cover.jpg" alt="Ảnh bìa album kỷ niệm 10 năm" id="coverImg" class="cover-real-img">
+            <div class="cover-placeholder" id="coverPlaceholder">
+              <div class="cover-frame-inner">
+                <span class="cover-badge">PHOTOBOOK COVER</span>
+                <div class="cover-emblem">10</div>
+                <div class="cover-years">2016 — 2026</div>
+                <div class="cover-caption">80 Destinations Around The World</div>
+                <div class="cover-file-hint">Đặt file ảnh tại <code>photos/cover.jpg</code></div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-footer">
+            <div>
+              <strong class="cover-foot-title">Ảnh Bìa Album (photos/cover.jpg)</strong>
+              <p class="cover-foot-note">Leica 35mm · Kodak Portra 400 · Kinfolk Editorial</p>
+            </div>
+            <div class="cover-foot-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="btnCopyCoverPrompt">Copy Prompt Bìa</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btnViewCoverPrompt">Xem Prompt</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Điều hướng và lọc album">
+    <div class="container toolbar-inner">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" id="viewAlbum" role="tab" aria-selected="true">Album Photobook</button>
+        <button type="button" class="tab-btn" id="viewPrompts" role="tab" aria-selected="false">Prompt Studio (80)</button>
+        <button type="button" class="tab-btn" id="viewMap" role="tab" aria-selected="false">Bản Đồ Hành Trình</button>
+      </div>
+
+      <div class="filter-controls">
+        <label class="sr-only" for="yearFilter">Lọc theo năm</label>
+        <select id="yearFilter" class="control-select">
+          <option value="all">Tất cả 10 năm (80 điểm)</option>
+        </select>
+
+        <label class="sr-only" for="continentFilter">Lọc theo châu lục</label>
+        <select id="continentFilter" class="control-select">
+          <option value="all">Tất cả châu lục</option>
+          <option value="Châu Á">Châu Á</option>
+          <option value="Châu Âu">Châu Âu</option>
+          <option value="Châu Mỹ">Châu Mỹ</option>
+          <option value="Châu Phi">Châu Phi</option>
+          <option value="Châu Đại Dương">Châu Đại Dương</option>
+        </select>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" class="control-input" placeholder="Tìm địa điểm, quốc gia, trang phục...">
+        </div>
+
+        <div class="lang-switch" title="Ngôn ngữ prompt mặc định">
+          <button type="button" class="pill-btn is-active" id="langViBtn">VI</button>
+          <button type="button" class="pill-btn" id="langEnBtn">EN</button>
+        </div>
+
+        <label class="sr-only" for="ratioSelect">Tỷ lệ khung hình prompt</label>
+        <select id="ratioSelect" class="control-select control-select-sm" title="Tỷ lệ ảnh áp dụng khi copy prompt">
+          <option value="4:5">4:5</option>
+          <option value="16:9">16:9</option>
+          <option value="3:4">3:4</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="result-bar">
+        <span id="resultSummary">Đang hiển thị 80 / 80 địa điểm</span>
+        <span class="result-tip">Mẹo: ảnh đặt vào thư mục <code>photos/</code> đúng tên sẽ tự động lên khung khi mở web hoặc deploy GitHub Pages.</span>
+      </div>
+
+      <section id="albumContainer" class="view-section"></section>
+
+      <section id="promptStudioContainer" class="view-section is-hidden"></section>
+
+      <section id="mapContainer" class="view-section is-hidden"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>10 Years · 80 Places (2016–2026)</strong>
+        <p>Tĩnh 100% — sẵn sàng chạy cục bộ và deploy miễn phí trên GitHub Pages.</p>
+      </div>
+      <div class="footer-links">
+        <a href="prompts/80-prompts-vi-en.md" target="_blank" rel="noopener">Mở file 80-prompts-vi-en.md</a>
+        <a href="data/destinations.json" target="_blank" rel="noopener">Dữ liệu JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox Chi Tiết Địa Điểm -->
+  <div class="modal-backdrop is-hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-media-col">
+          <div class="modal-photo-frame" id="modalPhotoFrame"></div>
+          <div class="modal-media-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="modalTryPhotoBtn">Thử ghép ảnh từ máy</button>
+            <button type="button" class="btn btn-sm btn-outline" id="modalPrevBtn">&larr; Trước</button>
+            <button type="button" class="btn btn-sm btn-outline" id="modalNextBtn">Sau &rarr;</button>
+          </div>
+        </div>
+
+        <div class="modal-info-col">
+          <div class="modal-meta-row">
+            <span class="badge" id="modalBadge"></span>
+            <span class="coords-tag" id="modalCoords"></span>
+          </div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-subtitle" id="modalCountry"></p>
+          <blockquote class="modal-caption" id="modalCaption"></blockquote>
+
+          <div class="modal-specs">
+            <div><strong>Bối cảnh:</strong> <span id="modalLandmark"></span></div>
+            <div><strong>Trang phục:</strong> <span id="modalOutfit"></span></div>
+            <div><strong>Ánh sáng:</strong> <span id="modalLighting"></span></div>
+            <div><strong>Tên file chuẩn:</strong> <code id="modalFilePath"></code></div>
+          </div>
+
+          <div class="modal-prompt-box">
+            <div class="modal-prompt-head">
+              <div class="prompt-tabs">
+                <button type="button" class="pill-btn is-active" id="modalTabVi">Prompt Tiếng Việt</button>
+                <button type="button" class="pill-btn" id="modalTabEn">Prompt English</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="modalCopyPromptBtn">Copy Prompt</button>
+            </div>
+            <pre class="modal-prompt-text" id="modalPromptText"></pre>
+          </div>
+
+          <div class="modal-footer-check">
+            <label class="checkbox-label">
+              <input type="checkbox" id="modalDoneCheck">
+              <span>Đánh dấu đã tạo xong ảnh cho địa điểm này</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tùy Chỉnh Album & Ngoại Hình Cố Định -->
+  <div class="modal-backdrop is-hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal-card modal-card-sm">
+      <button type="button" class="modal-close" id="settingsCloseBtn" aria-label="Đóng cài đặt">&times;</button>
+      <h2 id="settingsHeading" class="settings-title">Tùy Chỉnh Album &amp; Ngoại Hình Cặp Đôi</h2>
+      <p class="settings-desc">Thông tin lưu trên trình duyệt của bạn và tự động chèn vào mọi prompt khi sao chép hoặc tải xuống.</p>
+
+      <form id="settingsForm" class="settings-form">
+        <div class="form-group">
+          <label for="inputCoupleTitle">Tiêu đề Album / Tên cặp đôi</label>
+          <input type="text" id="inputCoupleTitle" placeholder="Ví dụ: Minh &amp; Linh · 10 Năm Thanh Xuân">
+        </div>
+
+        <div class="form-group">
+          <label for="inputCoupleSubtitle">Câu đề từ dưới tiêu đề</label>
+          <textarea id="inputCoupleSubtitle" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inputAppearanceVi">Mô tả ngoại hình cố định (Tiếng Việt — chèn vào Prompt VI)</label>
+          <textarea id="inputAppearanceVi" rows="2" placeholder="Ví dụ: nam cao 1m75 tóc ngắn gọn gàng đeo kính mỏng, nữ cao 1m62 tóc dài nâu hạt dẻ"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inputAppearanceEn">Fixed Appearance Note (English — chèn vào Prompt EN)</label>
+          <textarea id="inputAppearanceEn" rows="2" placeholder="e.g., young man 175cm short dark hair thin glasses, young woman 162cm long chestnut hair"></textarea>
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" class="btn btn-outline" id="btnResetSettings">Khôi phục mặc định</button>
+          <button type="submit" class="btn btn-primary">Lưu Tùy Chỉnh</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Trình chiếu toàn màn hình -->
+  <div class="slideshow-overlay is-hidden" id="slideshowOverlay" role="dialog" aria-modal="true" aria-label="Trình chiếu album">
+    <div class="slideshow-top">
+      <div class="slideshow-counter" id="slideshowCounter">#01 / 80</div>
+      <div class="slideshow-controls">
+        <button type="button" class="btn btn-sm btn-outline-light" id="slidePrevBtn">&larr;</button>
+        <button type="button" class="btn btn-sm btn-outline-light" id="slideToggleBtn">Tạm dừng</button>
+        <button type="button" class="btn btn-sm btn-outline-light" id="slideNextBtn">&rarr;</button>
+        <button type="button" class="btn btn-sm btn-outline-light" id="slideCloseBtn">Đóng (Esc)</button>
+      </div>
+    </div>
+    <div class="slideshow-stage" id="slideshowStage"></div>
+    <div class="slideshow-caption">
+      <div class="slideshow-year" id="slideshowYear"></div>
+      <h2 id="slideshowTitle"></h2>
+      <p id="slideshowText"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/album-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
