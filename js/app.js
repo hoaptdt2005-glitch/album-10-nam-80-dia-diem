@@ -1323,10 +1323,22 @@
 
     window.addEventListener("hashchange", openFromUrlHash);
 
-    // Phím tắt điều hướng
+    // Phím tắt điều hướng (không chặn khi người dùng đang gõ trong ô nhập liệu)
     document.addEventListener("keydown", function (ev) {
+      const target = ev.target;
+      const isTyping =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
       if (!dom.slideshowOverlay.classList.contains("is-hidden")) {
-        if (ev.key === "Escape") closeSlideshow();
+        if (ev.key === "Escape") {
+          closeSlideshow();
+          return;
+        }
+        if (isTyping) return;
         if (ev.key === "ArrowLeft") dom.slidePrevBtn.click();
         if (ev.key === "ArrowRight") dom.slideNextBtn.click();
         if (ev.key === " ") {
@@ -1342,7 +1354,11 @@
       }
 
       if (!dom.detailModal.classList.contains("is-hidden")) {
-        if (ev.key === "Escape") closeDetailModal();
+        if (ev.key === "Escape") {
+          closeDetailModal();
+          return;
+        }
+        if (isTyping) return;
         if (ev.key === "ArrowLeft") dom.modalPrevBtn.click();
         if (ev.key === "ArrowRight") dom.modalNextBtn.click();
       }
