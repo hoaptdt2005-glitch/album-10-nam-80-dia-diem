@@ -8,7 +8,7 @@
 
   const STORAGE_SETTINGS_KEY = "album_10_80_settings_v4";
   const STORAGE_FAV_KEY = "album_10_80_favs_v1";
-  const PHOTO_CACHE_VER = "20261207c";
+  const PHOTO_CACHE_VER = "20261207d";
   const ROMAN_CHAPTERS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
   const DEFAULT_SETTINGS = {
