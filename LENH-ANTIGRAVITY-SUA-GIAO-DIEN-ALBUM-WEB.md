@@ -4,7 +4,7 @@ Repo: `hoaptdt2005-glitch/album-10-nam-80-dia-diem` (nhánh `main`)
 Trang thật: https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/
 Bản cập nhật ngày 07/12/2026, thay thế toàn bộ bản câu lệnh trước trong chính file này.
 
-**CHẾ ĐỘ LÀM VIỆC LIÊN TỤC (theo yêu cầu của chủ album):** làm các việc theo đúng thứ tự Việc 1 → Việc 10, xong việc nào cập nhật trạng thái vào `PHOI-HOP-ALBUM.md` rồi chuyển ngay việc tiếp theo, không dừng chờ giữa các việc. Muse giám sát nền mỗi 2 giờ: kiểm chứng từng việc trên trang thật và bổ sung việc mới vào cuối hàng đợi khi hàng đợi sắp cạn.
+**CHẾ ĐỘ LÀM VIỆC LIÊN TỤC (theo yêu cầu của chủ album):** làm các việc theo đúng thứ tự trong hàng đợi hiện tại (Việc 11 → Việc 13), xong việc nào cập nhật trạng thái vào `PHOI-HOP-ALBUM.md` rồi chuyển ngay việc tiếp theo, không dừng chờ giữa các việc. Muse giám sát nền mỗi 2 giờ: kiểm chứng từng việc trên trang thật và bổ sung việc mới vào cuối hàng đợi khi hàng đợi sắp cạn.
 
 ## KẾT QUẢ KIỂM TRA MỚI NHẤT CỦA Muse (đối chiếu code tại HEAD 1928e8dc + trang thật, 07/12/2026 18:17)
 
@@ -13,7 +13,9 @@ Bản cập nhật ngày 07/12/2026, thay thế toàn bộ bản câu lệnh tr�
 - [VERIFIED] Deploy GitHub Pages đã live bản mới nhất: file ảnh `photos/80-jokulsarlon.jpg` mở thật được tại domain Pages (1920×1280) — cả 80 ảnh + ảnh bìa đã lên web.
 - [VERIFIED] **Việc 1 ĐÃ XONG (kiểm chứng live 18:08):** `index.html` đã có favicon SVG data URI chữ X nền tối + `og:image` → `photos/cover.jpg` (1280×1920, khớp kích thước thật của cover.jpg), kèm `og:url` và Twitter Card. Bộ đếm hero lên đủ "80 / 80 khung hình", ảnh bìa hiển thị, lightbox Sa Pa (NO. 04) mở đúng ảnh thật 3:2, 0 ảnh lỗi, không lỗi JS. KHÔNG làm lại Việc 1.
 - [VERIFIED] **Việc 3 ĐÃ XONG:** ghi chú bảo trì dữ liệu hai nơi đã có trong README.md (sửa trong `scripts/destinations_part1.py` / `destinations_part2.py` rồi chạy `python scripts/build_data.py`). KHÔNG làm lại Việc 3.
-- [VERIFIED] **Việc 4–10 ĐÃ XONG (kiểm tra code tại HEAD 1928e8dc + kiểm chứng live 18:12):** Việc 4 canonical/robots/theme-color/JSON-LD/sitemap.xml/robots.txt (live: sitemap + robots tải đúng); Việc 5 aspect-ratio 3/2 + width/height + decoding async + lazy + fetchpriority high cho ảnh bìa; Việc 6 alt "Tên — Quốc gia" + aria-label + focus-visible + trả focus + sửa tiếp commit 1928e8dc (Enter mở lightbox kể cả khi focus ở phần tử con trong thẻ, `role="button"` cho thẻ ảnh, focus bọc `requestAnimationFrame`); Việc 7 deep-link `#diem-`/`#no-` + nút sao chép liên kết; Việc 8 `404.html` phong cách album (live: URL sai hiện đúng trang 404 riêng, nút về trang chủ hoạt động); Việc 9 `@media print` + break-inside avoid; Việc 10 nút "Tải ảnh này" (live: thấy nút trong lightbox) + phím tắt có chặn khi gõ. Hai điểm [CHƯA KIỂM CHỨNG] cần kiểm tra lại ở vòng sau — xem mục HỎI — ĐÁP trong `PHOI-HOP-ALBUM.md`: deep-link `#diem-39` live chưa mở (nhiều khả năng cache JS bản cũ) và câu chữ trang 404 live khác file repo. KHÔNG sửa gì về hai điểm này cho đến khi có kết luận.
+- [VERIFIED] **Việc 4–10 ĐÃ XONG (kiểm tra code tại HEAD 1928e8dc + kiểm chứng live 18:12):** Việc 4 canonical/robots/theme-color/JSON-LD/sitemap.xml/robots.txt (live: sitemap + robots tải đúng); Việc 5 aspect-ratio 3/2 + width/height + decoding async + lazy + fetchpriority high cho ảnh bìa; Việc 6 alt "Tên — Quốc gia" + aria-label + focus-visible + trả focus + sửa tiếp commit 1928e8dc (Enter mở lightbox kể cả khi focus ở phần tử con trong thẻ, `role="button"` cho thẻ ảnh, focus bọc `requestAnimationFrame`); Việc 7 deep-link `#diem-`/`#no-` + nút sao chép liên kết; Việc 8 `404.html` phong cách album (live: URL sai hiện đúng trang 404 riêng, nút về trang chủ hoạt động); Việc 9 `@media print` + break-inside avoid; Việc 10 nút "Tải ảnh này" (live: thấy nút trong lightbox) + phím tắt có chặn khi gõ.
+- [VERIFIED] **Chống cache cũ (commit e9bc714a, 18:19):** `css/style.css` và `js/app.js` đã có tham số `?v=20261207` trong `index.html`; `og:image` và favicon còn nguyên. Antigravity đã kiểm chứng `#diem-39` mở đúng Bruges trên trang thật sau khi thêm tham số này — lần thử `#diem-39` không mở của Muse lúc 18:12 là do cache JS bản cũ, không phải lỗi code.
+- [VERIFIED] **Checklist 10 mục đã được Antigravity chạy trên trang thật (18:22):** desktop `1366×900`, viewport `680×800`, mobile `360×780` — đạt 80/80 khung hình, Sáng/Tối, Slideshow, Bản đồ 80 ghim, Bộ lọc & Tìm kiếm, Modal Tùy chỉnh lưu `localStorage`, Mobile không tràn ngang, `#diem-39`, phím `Tab`/`Enter`/`Space`/`ArrowRight`/`Escape`, trang `404.html`. Tab Actions: run `47809002790` (commit `e9bc714`) xanh `completed / success`; các run `47807289422`, `47808190081` cũng xanh. Còn [CHƯA KIỂM CHỨNG]: Print Preview trên hệ điều hành và gửi thử link thật trên app Zalo/Facebook — xem Việc 13.
 
 - [VERIFIED] Lỗi bộ đếm ảnh đếm thiếu ở bản cũ ĐÃ ĐƯỢC BẢN THIẾT KẾ LẠI TỰ SỬA: `js/app.js` nay có `probeAllPhotos()` (đổi tên từ `probeInitialPhotos()`) kiểm tra tồn tại từng file ảnh bằng `fetch` HEAD theo lô làm chính, `new Image()` dự phòng khi HEAD lỗi, rồi mới đếm — kiểm chứng live bộ đếm lên đúng 80/80. Đây chính là nội dung Việc 2 (xem ghi chú ở Việc 2 bên dưới); không đụng vào cơ chế này nữa nếu chủ album chưa xác nhận giữ lại.
 - [VERIFIED] Chế độ Sáng/Tối: khối `[data-theme="dark"]` trong `css/style.css` định nghĩa lại đầy đủ bộ biến màu và toàn stylesheet dùng biến (171 chỗ `var(--...)`) — kiến trúc đạt, chỉ cần nhìn kiểm chứng trực quan ở mục Kiểm chứng.
@@ -77,13 +79,14 @@ Bản cập nhật ngày 07/12/2026, thay thế toàn bộ bản câu lệnh tr�
 - Rà lại các bước còn lại trong README (nút "Tùy chỉnh", "Thử Ảnh Từ Máy") xem nhãn nút hiện tại có khớp không; sửa những chỗ lệch.
 - Không đổi giao diện, không sửa dữ liệu địa điểm/prompt. Kiểm chứng: đọc lại README, mọi tên nút/tab nêu trong đó đều có thật trên giao diện.
 
-### VIỆC 12 — CHẠY CHECKLIST KIỂM CHỨNG 10 MỤC TRÊN TRANG THẬT
-- Chạy đủ 10 mục trong phần "KIỂM CHỨNG TRÊN TRANG THẬT" bên dưới trên trang thật sau loạt Việc 4–10 (đặc biệt: Sáng/Tối trực quan, bản đồ đủ 80 ghim, mobile ~360px, Print Preview của Việc 9, xem trước khi chia sẻ).
-- Ghi kết quả từng mục (đạt/không đạt + bằng chứng) vào mục NHẬT KÝ TRAO ĐỔI trong `PHOI-HOP-ALBUM.md`. Mục nào không đạt thì ghi thành lỗi mới để sửa tiếp, không tự sửa lén trong lúc kiểm chứng.
+### VIỆC 12 — THÊM THAM SỐ PHIÊN BẢN CHO `js/album-data.js` (đồng bộ chống cache cũ)
+- `css/style.css` và `js/app.js` đã có `?v=20261207` trong `index.html` (commit e9bc714) nhưng `js/album-data.js` thì chưa (Muse kiểm tra `index.html` tại HEAD e9bc714a [VERIFIED]). Thêm tham số phiên bản tương tự (`?v=20261207`) cho `js/album-data.js` để lần sau dữ liệu đổi, trình duyệt không giữ bản cũ.
+- Kiểm chứng: xem nguồn trang thấy cả ba file đều có tham số phiên bản; tải lại trang, bộ đếm vẫn lên 80/80.
 
-### VIỆC 13 — KIỂM TRA ẢNH XEM TRƯỚC KHI CHIA SẺ
-- Kiểm tra bằng công cụ xem trước og công khai (không cần tài khoản): gửi link album xem có hiện ảnh bìa cover.jpg không.
-- Nếu công cụ yêu cầu đăng nhập thì dừng lại, ghi rõ vào `PHOI-HOP-ALBUM.md` và để chủ album tự kiểm tra khi chia sẻ thật trên Zalo/Facebook. Không đăng nhập bằng bất kỳ tài khoản nào.
+### VIỆC 13 — HOÀN TẤT 2 MỤC KIỂM CHỨNG CÒN THIẾU
+- (a) Xem trước khi in (Print Preview) trên trình duyệt desktop: in thử, xác nhận từng ảnh + tên địa điểm nằm trọn trong trang, không phần tử thừa; ghi kết quả vào `PHOI-HOP-ALBUM.md`.
+- (b) Kiểm tra ảnh xem trước khi chia sẻ bằng công cụ xem trước og công khai (không cần tài khoản): gửi link album xem có hiện ảnh bìa cover.jpg không.
+- Mục gửi thử link thật trên app Zalo/Facebook để chủ album tự thực hiện khi tiện. Không đăng nhập bằng bất kỳ tài khoản nào.
 
 ## KIỂM CHỨNG TRÊN TRANG THẬT (bắt buộc sau khi làm Việc 1, và rà lại sau mỗi việc lớn)
 
@@ -100,7 +103,7 @@ Bản cập nhật ngày 07/12/2026, thay thế toàn bộ bản câu lệnh tr�
 
 ## GIỚI HẠN PHẠM VI
 
-- Việc 1–3: chỉ sửa `index.html`, `js/app.js` (Việc 2 — chỉ khi được đồng ý), `README.md`. Việc 4–10: được sửa thêm `sitemap.xml`, `robots.txt`, `404.html` (tạo mới tại thư mục gốc), `css/style.css` và `js/app.js` trong đúng phạm vi mô tả từng việc. Việc 11: chỉ sửa `README.md`. Việc 12–13: chỉ kiểm chứng và báo cáo, không sửa code.
+- Việc 1–3: chỉ sửa `index.html`, `js/app.js` (Việc 2 — chỉ khi được đồng ý), `README.md`. Việc 4–10: được sửa thêm `sitemap.xml`, `robots.txt`, `404.html` (tạo mới tại thư mục gốc), `css/style.css` và `js/app.js` trong đúng phạm vi mô tả từng việc. Việc 11: chỉ sửa `README.md`. Việc 12: chỉ sửa `index.html` (thêm tham số phiên bản cho `js/album-data.js`). Việc 13: chỉ kiểm chứng và báo cáo, không sửa code.
 - Không đổi tên/di chuyển file trong `photos/`, không sửa nội dung 80 prompt và dữ liệu địa điểm ngoài cơ chế Việc 3, không phá cơ chế đếm ảnh và giao diện luxury editorial hiện tại.
 - Commit trước khi sửa mỗi việc; sửa xong việc nào kiểm chứng việc đó trên trang thật rồi mới sang việc tiếp theo.
 - Báo cáo kết quả theo từng việc vào `PHOI-HOP-ALBUM.md`, kèm nhãn [VERIFIED] cho những gì đã mở xem/kiểm chứng thật trên trang thật.
