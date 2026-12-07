@@ -481,7 +481,7 @@
           const loadingAttr = item.yearIndex === 1 ? "" : ' loading="lazy"';
 
           return (
-            '<article class="exhibit-card reveal-card" data-open-id="' + item.id + '" tabindex="0">' +
+            '<article class="exhibit-card reveal-card" data-open-id="' + item.id + '" tabindex="0" role="button" aria-label="Mở khung hình ' + escapeHtml(item.name) + '">' +
             '  <div class="plate-frame">' +
             '    <div class="plate-inner">' +
             '      <button type="button" class="fav-pin-btn' + (isFav ? " is-active" : "") + '" data-fav-id="' + item.id + '" aria-label="Yêu thích ' + escapeHtml(item.name) + '" aria-pressed="' + isFav + '">&#9829;</button>' +
@@ -781,7 +781,9 @@
     renderDetailModalContent();
     dom.detailModal.classList.remove("is-hidden");
     if (dom.modalCloseBtn) {
-      dom.modalCloseBtn.focus({ preventScroll: true });
+      window.requestAnimationFrame(function () {
+        dom.modalCloseBtn.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -972,7 +974,9 @@
     renderSlideshowSlide();
     startSlideshowTimer();
     if (dom.slideCloseBtn) {
-      dom.slideCloseBtn.focus({ preventScroll: true });
+      window.requestAnimationFrame(function () {
+        dom.slideCloseBtn.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -1041,7 +1045,9 @@
     dom.inputCoupleSubtitle.value = state.settings.coupleSubtitle;
     dom.settingsModal.classList.remove("is-hidden");
     if (dom.settingsCloseBtn) {
-      dom.settingsCloseBtn.focus({ preventScroll: true });
+      window.requestAnimationFrame(function () {
+        dom.settingsCloseBtn.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -1214,9 +1220,13 @@
     });
 
     document.addEventListener("keydown", function (ev) {
-      if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("exhibit-card")) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      if (ev.target && ev.target.closest("[data-fav-id]")) return;
+      const card = ev.target && ev.target.closest(".exhibit-card[data-open-id]");
+      if (card) {
         ev.preventDefault();
-        openDetailModal(Number(ev.target.getAttribute("data-open-id")));
+        ev.stopPropagation();
+        openDetailModal(Number(card.getAttribute("data-open-id")));
       }
     });
 
