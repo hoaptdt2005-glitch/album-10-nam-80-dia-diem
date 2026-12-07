@@ -1,59 +1,52 @@
-# CÂU LỆNH ANTIGRAVITY — KIỂM TRA & SỬA GIAO DIỆN WEB ALBUM 10 NĂM · 80 ĐỊA ĐIỂM
+# CÂU LỆNH ANTIGRAVITY — SỬA GIAO DIỆN WEB ALBUM 10 NĂM · 80 ĐỊA ĐIỂM (BẢN CẬP NHẬT SAU KHI XEM TRANG THẬT)
 
 Repo: `hoaptdt2005-glitch/album-10-nam-80-dia-diem` (nhánh `main`)
 Trang thật: https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/
+Bản cập nhật ngày 07/12/2026, thay thế toàn bộ bản câu lệnh trước trong chính file này.
 
-## BỐI CẢNH ĐÃ XÁC THỰC (Muse kiểm tra trực tiếp ngày 07/12/2026)
+## KẾT QUẢ KIỂM TRA MỚI NHẤT CỦA Muse (đối chiếu code tại HEAD mới nhất + trang thật)
 
-- [VERIFIED] Trang GitHub Pages đã chạy, hiển thị đúng tiêu đề và hero.
-- [VERIFIED] 80 ảnh địa điểm + ảnh bìa đã nằm trong `photos/`, đặt tên đúng 100% theo `photos/HUONG-DAN-DAT-TEN-ANH.txt` (01-hoi-an.jpg → 80-jokulsarlon.jpg, cover.jpg). TUYỆT ĐỐI KHÔNG đổi tên các file ảnh này.
-- [VERIFIED] Workflow `.github/workflows/deploy-pages.yml` dùng actions chính thức (checkout v4, configure-pages v5, upload-pages-artifact v3, deploy-pages v4), chạy khi push vào `main`.
+ĐÃ ĐẠT — KHÔNG CẦN SỬA LẠI:
 
-## VIỆC 1 — BỘ ĐẾM "X / 80 ẢNH ĐÃ LÊN KHUNG" ĐẾM THIẾU (lỗi thật, ưu tiên cao nhất)
+- [VERIFIED] Deploy GitHub Pages đã live bản mới nhất: file ảnh `photos/80-jokulsarlon.jpg` mở thật được tại domain Pages (1920×1280) — cả 80 ảnh + ảnh bìa đã lên web.
+- [VERIFIED] Lỗi bộ đếm ảnh đếm thiếu ở bản cũ ĐÃ ĐƯỢC BẢN THIẾT KẾ LẠI TỰ SỬA: `js/app.js` nay có `probeInitialPhotos()` kiểm tra tồn tại từng file ảnh ngay khi mở trang rồi mới đếm. Không đụng vào cơ chế này nữa, trừ Việc 2 tùy chọn bên dưới.
+- [VERIFIED] Chế độ Sáng/Tối: khối `[data-theme="dark"]` trong `css/style.css` định nghĩa lại đầy đủ bộ biến màu và toàn stylesheet dùng biến (171 chỗ `var(--...)`) — kiến trúc đạt, chỉ cần nhìn kiểm chứng trực quan ở mục Kiểm chứng.
+- [VERIFIED] Bộ lọc dạng dropdown năm/châu lục ở bản cũ đã được thay bằng dải lọc châu lục + nhóm chương theo năm + ô tìm kiếm; JS nhất quán với HTML mới (không còn tham chiếu phần tử đã xóa; các id như `mapHoverCard`, `modalDynamicImg` do JS tự sinh khi chạy, không phải lỗi).
+- [VERIFIED] Đường dẫn `css/style.css`, `js/album-data.js`, `js/app.js` giữ nguyên và nạp đúng.
 
-Nguyên nhân đã xác thực trong `js/app.js`: bộ đếm chỉ tăng khi ảnh bắn sự kiện `load` (`state.loadedPhotos`), trong khi thẻ ảnh dùng `loading="lazy"` — ảnh chưa cuộn tới gần thì chưa tải, nên khách mở trang lần đầu sẽ thấy bộ đếm thấp hơn số ảnh thật dù file đã có đủ 80. Cảm giác như album thiếu ảnh.
+## VIỆC 1 — BỔ SUNG FAVICON VÀ ẢNH CHIA SẺ og:image (việc cần sửa thật, ưu tiên cao nhất)
 
-Cách sửa:
-- Khi khởi tạo, kiểm tra sự tồn tại của TỪNG `item.photoPath` (fetch HEAD theo lô nhỏ, hoặc tải thử bằng `new Image()` ngoài màn hình) và cộng vào bộ đếm những file tồn tại; giữ cơ chế đếm theo `load` hiện tại làm dự phòng.
-- KHÔNG phá hành vi hiện tại: ảnh lỗi/không có → vẫn hiện postcard placeholder; ảnh local do người dùng ghép thử (`state.localPreviews`) vẫn được ưu tiên và không đếm trùng.
-- Sau sửa, mở trang lần đầu (chưa cuộn) bộ đếm phải tiến tới đúng số ảnh thật đang có trong `photos/`.
-
-## VIỆC 2 — THIẾU FAVICON VÀ ẢNH CHIA SẺ (og:image)
-
-Đã xác thực: `index.html` chưa có favicon, chưa có `og:image` — gửi link album qua Zalo/Facebook sẽ không có ảnh xem trước.
+Đã xác thực trong `index.html` bản mới nhất: vẫn CHƯA có favicon và CHƯA có `og:image` — gửi link album qua Zalo/Facebook sẽ không hiện ảnh xem trước, tab trình duyệt không có biểu tượng riêng.
 
 Cách sửa:
-- Thêm favicon: dùng ảnh bìa `photos/cover.jpg` hoặc emblem số "10" dạng SVG data URI, khai báo `<link rel="icon">`.
-- Thêm `og:image` (URL tuyệt đối `https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/photos/cover.jpg`), `og:url`, và thẻ Twitter Card cơ bản. Giữ nguyên các thẻ meta hiện có.
+- Thêm `<link rel="icon">`: dùng `photos/cover.jpg` hoặc emblem số "10" dạng SVG data URI.
+- Thêm `og:image` (URL tuyệt đối `https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/photos/cover.jpg`), `og:url` và thẻ Twitter Card cơ bản. Giữ nguyên các thẻ meta hiện có (title/description/og:title/og:description vừa được thiết kế lại).
 
-## VIỆC 3 — KIỂM TRA CẤU HÌNH GITHUB PAGES VÀ LẦN DEPLOY SAU KHI CÓ ẢNH
+## VIỆC 2 (TÙY CHỌN — HIỆU NĂNG) — GIẢM DỮ LIỆU TẢI NGẦM KHI MỞ TRANG
 
-- Vào Settings → Pages của repo: Source phải là **GitHub Actions**. Nếu chưa bật, bật lên.
-- Mở tab Actions: xác nhận các lần chạy workflow "Deploy Web Album to GitHub Pages" sau những commit thêm ảnh ngày 07/12/2026 đều xanh (Success). Nếu đỏ, đọc log, sửa đúng nguyên nhân rồi chạy lại (Re-run hoặc push một commit nhỏ).
+`probeInitialPhotos()` hiện tải TOÀN BỘ 80 ảnh gốc (tổng ~34MB) trong nền chỉ để đếm số ảnh tồn tại. Trên điện thoại/mạng yếu, lần mở đầu sẽ tốn dữ liệu và có thể chậm.
 
-## VIỆC 4 — DỮ LIỆU TRÙNG HAI NƠI (ghi chú bảo trì, không sửa code kỳ này)
+Nếu chủ album đồng ý, đổi cơ chế probe sang `fetch(photoPath, { method: "HEAD" })` theo lô nhỏ và đếm phản hồi ok; khi HEAD lỗi thì dự phòng bằng cách tải thử `new Image()` như hiện tại. Hành vi phải giữ nguyên: bộ đếm cuối cùng vẫn đúng số ảnh tồn tại, ảnh thiếu vẫn hiện khung giữ chỗ, ảnh ghép từ máy (`state.localPreviews`) vẫn ưu tiên và không đếm trùng. Chưa được đồng ý thì KHÔNG làm việc này.
 
-Đã xác thực: `js/album-data.js` (~365KB) và `data/destinations.json` (~365KB) chứa cùng một bộ dữ liệu 80 địa điểm. Mọi lần sửa dữ liệu địa điểm/prompt về sau BẮT BUỘC đi qua `scripts/build_data.py` để biên dịch lại cả hai file cùng lúc; không sửa tay một file lẻ. Bổ sung đúng lưu ý này vào README.md (mục cấu trúc dự án) nếu chưa có.
+## VIỆC 3 — DỮ LIỆU TRÙNG HAI NƠI (ghi chú bảo trì, không sửa code kỳ này)
 
-## VIỆC 5 (TÙY CHỌN, chỉ làm khi được chủ album đồng ý) — ẢNH THUMBNAIL NHẸ CHO LƯỚI ALBUM
+`js/album-data.js` (~365KB) và `data/destinations.json` (~365KB) chứa cùng một bộ dữ liệu 80 địa điểm. Mọi lần sửa dữ liệu địa điểm/prompt về sau BẮT BUỘC đi qua `scripts/build_data.py` để biên dịch lại cả hai file cùng lúc; không sửa tay một file lẻ. Bổ sung đúng lưu ý này vào README.md (mục cấu trúc dự án) nếu chưa có.
 
-80 ảnh JPG nặng tổng ~34MB; lưới album đã có `loading="lazy"` nên chấp nhận được. Nếu mở trên điện thoại thấy chậm, hãy sinh thêm bản thumbnail nhẹ (ví dụ thư mục `photos/thumbs/`, bề ngang ~800px) cho lưới album và slideshow, giữ ảnh gốc cho lightbox xem chi tiết. Không tự làm khi chưa được đồng ý.
+## KIỂM CHỨNG TRÊN TRANG THẬT (bắt buộc sau khi làm Việc 1)
 
-## KIỂM CHỨNG SAU KHI SỬA (bắt buộc, trên trang thật)
-
-1. Mở https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/ bằng hard reload (Ctrl+F5): bộ đếm tiến tới 80/80 mà không cần cuộn trang (sau Việc 1).
-2. Cuộn qua cả 10 chương năm: mọi khung đều hiện ảnh thật, không còn postcard placeholder ở địa điểm đã có ảnh.
-3. Mở lightbox một địa điểm: ảnh lớn, nút Trước/Sau, prompt VI/EN và nút Copy đều hoạt động.
-4. Trình chiếu (Slideshow): chạy, tạm dừng, chuyển ảnh, đóng bằng Esc.
-5. Bản đồ hành trình: đủ ghim, rê chuột hiện tên, bấm ghim mở đúng địa điểm.
-6. Bộ lọc năm / châu lục / ô tìm kiếm: lọc đúng và đếm "Đang hiển thị X / 80 địa điểm" khớp kết quả.
-7. Modal Tùy Chỉnh Album: lưu tên cặp đôi + mô tả ngoại hình, tải lại trang vẫn giữ, prompt copy ra có chèn mô tả ngoại hình.
-8. Kiểm tra trên khung điện thoại (~360px): không vỡ layout, chữ không tràn.
-9. Gửi link album qua Zalo/Facebook (hoặc trình kiểm tra share debugger): hiện ảnh bìa làm ảnh xem trước (sau Việc 2).
-10. Tab Actions trên GitHub: lần deploy mới nhất xanh.
+1. Mở https://hoaptdt2005-glitch.github.io/album-10-nam-80-dia-diem/ bằng hard reload (Ctrl+F5): tab trình duyệt hiện favicon mới; bộ đếm tiến tới 80/80 khung hình.
+2. Bấm nút "Giao diện tối" rồi quay lại "Giao diện sáng": nền, chữ, bản đồ và thẻ ảnh đổi màu hài hòa ở cả hai chế độ, không vùng nào trắng/xám lạc tông.
+3. Cuộn qua cả 10 chương năm: mọi khung hiện ảnh thật; mở lightbox 2–3 địa điểm ở các năm khác nhau: ảnh lớn, nút Trước/Sau, prompt VI/EN, nút Copy hoạt động.
+4. Trình chiếu: chạy, tạm dừng, chuyển ảnh, đóng bằng Esc.
+5. Bản đồ: đủ ghim 80 điểm, rê chuột hiện thẻ tên, bấm ghim mở đúng địa điểm.
+6. Dải lọc châu lục + ô tìm kiếm: lọc đúng, dòng đếm kết quả khớp.
+7. Modal Tùy chỉnh: đổi tên cặp đôi + mô tả ngoại hình, lưu, tải lại trang vẫn giữ; prompt copy ra có chèn mô tả ngoại hình.
+8. Khung điện thoại ~360px: không vỡ layout, chữ không tràn, thanh công cụ trên cùng không che nội dung.
+9. Kiểm tra ảnh xem trước khi chia sẻ (Zalo/Facebook hoặc công cụ share debugger): hiện ảnh bìa cover.jpg.
+10. Tab Actions trên GitHub: lần deploy "Deploy Web Album to GitHub Pages" mới nhất xanh.
 
 ## GIỚI HẠN PHẠM VI
 
-- Chỉ sửa các file giao diện/dữ liệu được nêu ở trên (`index.html`, `js/app.js`, `css/style.css` khi thật cần, `README.md` cho Việc 4). Không đổi tên/di chuyển file trong `photos/`, không sửa nội dung 80 prompt và dữ liệu địa điểm ngoài cơ chế Việc 4.
-- Sao lưu (commit) trước khi sửa mỗi việc; sửa xong việc nào kiểm chứng việc đó trên trang thật rồi mới sang việc tiếp theo.
+- Chỉ sửa `index.html` (Việc 1), `js/app.js` (Việc 2 — chỉ khi được đồng ý), `README.md` (Việc 3). Không đổi tên/di chuyển file trong `photos/`, không sửa nội dung 80 prompt và dữ liệu địa điểm ngoài cơ chế Việc 3, không phá cơ chế đếm ảnh và giao diện luxury editorial hiện tại.
+- Commit trước khi sửa mỗi việc; sửa xong việc nào kiểm chứng việc đó trên trang thật rồi mới sang việc tiếp theo.
 - Báo cáo kết quả theo từng việc, kèm nhãn [VERIFIED] cho những gì đã mở xem/kiểm chứng thật trên trang thật.
